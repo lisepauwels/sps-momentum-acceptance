@@ -103,7 +103,7 @@ def _draw_line(ax, xlim, ylim, m: int, n: int, p: int, **kw) -> None:
         ax.plot(qx, (p - m * qx) / n, **kw)
 
 
-def _legend_divider(text: str = "─" * 20) -> mlines.Line2D:
+def _legend_divider(text: str = "─" * 10) -> mlines.Line2D:
     return mlines.Line2D([], [], linestyle="none", color="none", label=text)
 
 
@@ -299,6 +299,7 @@ class TuneDiagram:
         xlabel: str | None = None,
         ylabel: str | None = None,
         fontsize: int = 16,
+        legend_fontsize: int | None = None,
     ) -> None:
         """
         Add legend and axis labels.
@@ -312,11 +313,13 @@ class TuneDiagram:
             (e.g. the handle returned by ``sweep.plot(ax)``).
         xlabel, ylabel : str, optional
             Override default axis labels.
+        legend_fontsize : int, optional
+            Override legend text size (default: rcParams legend fontsize).
         """
         handles = self.legend_handles()
         if extra_handles:
             handles = extra_handles + [_legend_divider()] + handles
-        ax.legend(handles=handles, loc=legend_loc, frameon=True)
+        ax.legend(handles=handles, loc=legend_loc, frameon=True, fontsize=legend_fontsize)
         ax.set_xlabel(xlabel or r"$Q_x$", fontsize=fontsize)
         ax.set_ylabel(ylabel or r"$Q_y$", fontsize=fontsize)
         ax.tick_params(labelsize=fontsize - 2)

@@ -112,7 +112,7 @@ def plot_combined_dead(scan_dir: Path) -> Path:
         pos["qx_estimate_without_errors"].to_numpy(dtype=float),
         pos["qy_estimate_without_errors"].to_numpy(dtype=float),
         c=np.abs(pos["delta"].to_numpy(dtype=float)),
-        cmap="cool",
+        cmap="Spectral",
         vmin=float(np.min(all_delta_abs)),
         vmax=float(np.max(all_delta_abs)),
         s=24,
@@ -125,7 +125,7 @@ def plot_combined_dead(scan_dir: Path) -> Path:
         neg["qx_estimate_without_errors"].to_numpy(dtype=float),
         neg["qy_estimate_without_errors"].to_numpy(dtype=float),
         c=np.abs(neg["delta"].to_numpy(dtype=float)),
-        cmap="cool",
+        cmap="Spectral",
         vmin=float(np.min(all_delta_abs)),
         vmax=float(np.max(all_delta_abs)),
         s=24,
@@ -134,14 +134,13 @@ def plot_combined_dead(scan_dir: Path) -> Path:
         label="DPneg slow dead particles",
         zorder=6,
     )
-    ax.legend(loc="best", frameon=True)
+    ax.legend(loc="best", frameon=True, fontsize=16)
 
     cbar = fig.colorbar(scatter, ax=ax, pad=0.02)
     cbar.set_label(r"Dead-particle $|\delta|$", fontsize=16)
     cbar.ax.tick_params(labelsize=14)
     ax.tick_params(labelsize=14)
-    fig.suptitle("Dead particles from DPpos and DPneg slow scan on one tune diagram")
-    fig.savefig(out, dpi=180)
+    fig.savefig(out, dpi=180, bbox_inches="tight")
     plt.close(fig)
     return out
 

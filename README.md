@@ -17,9 +17,10 @@ sps-momentum-acceptance/
     sps_q20_inj.json                               SPS line without aperture
   helper_functions/
     load_paths.py          reads config/paths.yaml
+    ApertureCalculator.py  geometric aperture extents from line elements (see below)
     intensity_helpers/     midpoint extraction, intensity loss, acceptance, optics helpers
     tune_diagram_helpers/  tune-scan workflow: TuneScan, PlotTuneMaps, PlotMDIntensity,
-                           workflow_common, tune_diagram
+                           workflow_common, tune_diagram, aperture_table
   studies/
     intensity_scan2/       chromaticity scan study
     offmom_bump_scans/     off-momentum bump scan study
@@ -27,6 +28,7 @@ sps-momentum-acceptance/
     plots_md_intensity/    MD intensity overlay plots
   prototyping/
     new_model_sweeps/      new fitted error model sweep maps and plots
+    coupling_tests/        octupole / quad-shift orbit-distortion studies (see below)
     tests/                 exploratory scripts
   sps-chromaticity-maps/   canonical chromaticity map store (.npz) and plot outputs
   SweepTrajectoryMaps/     non-chromaticity sweep maps
@@ -59,6 +61,23 @@ Canonical location: `helper_functions/tune_diagram_helpers/`
 | `workflow_common.py` | Scan definitions, map roots, naming rules |
 | `tune_diagram.py` | TuneDiagram and TuneMap classes |
 | `generate_single_machine_tune_map.py` | Single working-point machine map |
+| `aperture_table.py` | `build_aperture_table(line)` — aperture-limited δ search input (see below) |
+
+### Aperture table (δ-limit search)
+
+`SweepTrajectory.find_delta_limit` (in `tune_diagram.py`) needs an aperture table with
+`.x_aper_low` / `.x_aper_high` per line element to find the max |δ| before the closed orbit
+hits the aperture. `line.get_aperture_table()` requires a JIT-compiled tracking kernel and can
+fail with `PrebuiltKernelNotFoundError` depending on the xtrack build/config — it also only
+measures on a 1mm grid. `build_aperture_table(line)` in `helper_functions/tune_diagram_helpers/aperture_table.py`
+replaces it: reads aperture geometry directly off each `Limit*` element via
+`helper_functions/ApertureCalculator.py` (copied from `~/sps_simulations/aperture_tools`),
+no tracking or compilation needed. Validated within 1mm of the real tracking-based table for
+97% of the line; the remaining ~2.6% (movable-device housings — beam stoppers, septa,
+scrapers near injection/extraction: `bsmh`, `vecl`, `vvsf`, `vcaq`) can be off by 5-12cm since
+those devices' alignment shifts aren't captured by the housing geometry alone. Used by
+`TuneScan.py`, `studies/intensity_scan2/generate_intensityscan2_missing_without_errors_maps.py`,
+and `prototyping/new_model_sweeps/generate_sweep_map.py`.
 
 ### Intensity helpers
 
@@ -85,6 +104,30 @@ All plot scripts resolve the data root via `get_path("sps_simulations_data_root"
 `prototyping/new_model_sweeps/` — fitted error model sweeps.
 Maps committed in `maps/WithErrors/`. Scripts: `generate_sweep_map.py`,
 `plot_md_intensity_single_point.py`, `plot_qx_scan.py`.
+
+### Coupling tests (octupoles / quad-shift orbit distortion)
+
+`prototyping/coupling_tests/` — studies the effect of octupole settings and quadrupole
+misalignment (orbit distortion, driving skew-quad feed-down coupling) on momentum
+acceptance. Uses its own self-contained line JSON (`sps_with_aperture_inj_q20.json`, RF
+cavity already configured — no `_setup_cavities()` call needed). Working point for all
+death-turn data below: Qx=20.13, Qy=20.18, ξx=0.505, **ξy=0.35** (not the 0.300 default seen
+elsewhere in the repo).
+
+| Script | Purpose |
+|--------|---------|
+| `sps_orbit_distortion.py` | Quad-shift orbit distortion matched to a target BPM RMS, per seed |
+| `rf_sweep.py` | RF-sweep tracking: ramps δ until particles are lost, records `death_turns.json` |
+| `run_rf_sweep_seeds.sh` / `run_rf_sweep_octupole_sets.sh` | Batch-run `rf_sweep.py` over seeds (1, 32, 23, 47, 17, 26, 39, 40, 42, 20) × settings |
+| `generate_coupling_sweep_map.py` | Aperture-limited tune map per (octupole setting, seed), reusing `rf_sweep.py`'s machine setup |
+| `plot_tune_diagram_with_deaths.py` | One max-4th-order tune diagram per (setting, seed): death turns → δ → (Qx,Qy) via that seed's own map, coloured by surviving fraction, working point (WPA = Qx=20.13, Qy=20.18) marked |
+| `run_coupling_maps_and_diagrams.sh` | Orchestrates the two scripts above across all settings × seeds (needs `PYTHON_BIN=<xcoll env python>`) |
+
+Octupole settings (`default`/baseline, `flattening_nl_chroma`, `q2_zero`) are defined in
+`rf_sweep.py`'s `OCTUPOLE_SETTINGS`. Tracking results live in `results_sweeps_baseline/` and
+`results_sweeps_octupoles/<setting>/`. Generated maps go to `maps_tests/oct_<setting>_seed<N>/`
+(gitignored — test-only, not the canonical map store); tune diagrams go to
+`tune_diagrams/<setting>/seed<N>_tune_diagram.pdf` (one PDF per seed per setting).
 
 ## Map and plot storage
 

@@ -1,0 +1,25 @@
+{
+  "qx": 20.13,
+  "qy": 20.18,
+  "xi_x": 0.505,
+  "xi_y": 0.35,
+  "octupole_setting": "q2_zero",
+  "octupole_values": {
+    "kof": -0.08757553271408178,
+    "kod": -0.19529132642170213
+  },
+  "seed": 26,
+  "orbit_result": {
+    "rms_x_bpm": 0.002499999999998304,
+    "rms_y_bpm": 0.0018999999999997099,
+    "rms_x_full": 0.00198258416066824,
+    "rms_y_full": 0.0015018737217540662,
+    "n_clip_x": 0.0,
+    "n_clip_y": 0.0,
+    "shift_rms_x": 2.9029402233055114e-05,
+    "shift_rms_y": 6.476714612150912e-05
+  },
+  "delta_neg": -0.007368421052631579,
+  "delta_pos": 0.008421052631578947,
+  "line_path": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/prototyping/coupling_tests/sps_with_aperture_inj_q20.json"
+}

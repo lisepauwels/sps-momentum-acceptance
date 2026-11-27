@@ -32,6 +32,7 @@ sys.path.insert(0, str(REPO_ROOT / "helper_functions" / "tune_diagram_helpers"))
 sys.path.insert(0, str(REPO_ROOT / "helper_functions"))
 
 from load_paths import get_path
+from aperture_table import build_aperture_table
 from tune_diagram import SweepTrajectory, TuneMap
 from workflow_common import QX_SCAN_MACHINE
 
@@ -164,7 +165,7 @@ def main() -> None:
     print(f"Loading line from {LINE_PATH} ...")
     line_base = xt.load(LINE_PATH)
     _setup_cavities(line_base)
-    tt_aper = line_base.get_aperture_table()
+    tt_aper = build_aperture_table(line_base)
 
     if args.scan == "qx":
         points = [(qx, QX_SCAN_QY, QX_SCAN_XI_X, QX_SCAN_XI_Y)

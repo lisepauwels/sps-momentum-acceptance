@@ -1,0 +1,28 @@
+{
+  "plane": "DPneg",
+  "seed": 17,
+  "line_path": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/prototyping/coupling_tests/sps_with_aperture_inj_q20.json",
+  "qx": 20.13,
+  "qy": 20.18,
+  "xi_x": 0.505,
+  "xi_y": 0.35,
+  "target_rms_x": 0.0025,
+  "target_rms_y": 0.0019,
+  "orbit_result": {
+    "rms_x_bpm": 0.0024999999999911027,
+    "rms_y_bpm": 0.0019000000000006627,
+    "rms_x_full": 0.0019444736895918927,
+    "rms_y_full": 0.0014720087909181538,
+    "n_clip_x": 0,
+    "n_clip_y": 0,
+    "shift_rms_x": 3.654324243433543e-05,
+    "shift_rms_y": 8.06393571374774e-05
+  },
+  "num_particles": 1000,
+  "num_turns": 6000,
+  "sweep": 6000.0,
+  "sweep_per_turn": 1.0,
+  "nemitt_x": 2e-06,
+  "nemitt_y": 2e-06,
+  "sigma_z": 0.224
+}

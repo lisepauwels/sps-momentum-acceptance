@@ -129,10 +129,6 @@ def plot_single_point_tune_diagram(qx: float, qy: float, tm, xi_x: float, xi_y: 
 def main() -> None:
     args = parse_args()
 
-    line_base = xt.load(LINE_PATH)
-    _setup_cavities(line_base)
-    tt_aper = line_base.get_aperture_table()
-
     scan_cfg = dict(SCAN_CFG)
     scan_cfg["tunes"] = [args.qx]
     scan_cfg["fixed_qy"] = args.qy

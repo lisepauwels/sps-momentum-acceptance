@@ -22,6 +22,7 @@ from TuneScan import (
     _setup_dirs,
     plot_tune_diagram,
 )
+from aperture_table import build_aperture_table
 
 
 DEFAULT_STUDY_ROOT = Path(
@@ -134,7 +135,7 @@ def main() -> None:
 
     line_base = xt.load(LINE_PATH)
     _setup_cavities(line_base)
-    tt_aper = line_base.get_aperture_table()
+    tt_aper = build_aperture_table(line_base)
 
     if args.coupled_xi:
         print(

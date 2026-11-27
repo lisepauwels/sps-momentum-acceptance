@@ -52,6 +52,7 @@ sys.path.insert(0, str(REPO_ROOT / "helper_functions" / "intensity_helpers"))
 sys.path.insert(0, str(THIS_DIR))
 
 from load_paths import get_path
+from aperture_table import build_aperture_table
 from tune_diagram import TuneDiagram, SweepTrajectory, TuneMap
 from workflow_common import (
     CHROMA_SCAN_X_MACHINE,
@@ -444,10 +445,11 @@ def run_chroma_scan(scan_cfg: dict, tt_aper) -> None:
 # ──────────────────────────────────────────────────────────────────────────────
 
 def main() -> None:
-    print(f"Loading aperture table from {LINE_PATH} ...")
+    print(f"Loading line from {LINE_PATH} ...")
     line_base = xt.load(LINE_PATH)
     _setup_cavities(line_base)
-    tt_aper = line_base.get_aperture_table()
+    print("Computing aperture table from line geometry ...")
+    tt_aper = build_aperture_table(line_base)
 
     for scan_cfg in ACTIVE_SCANS:
         scan_type = scan_cfg["type"]

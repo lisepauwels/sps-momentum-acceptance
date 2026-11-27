@@ -496,8 +496,7 @@ def plot1_sized_by_loss(all_data, scan_vals, map_case, cbar_label, scan):
     td.finalize(ax, extra_handles=[
         mlines.Line2D([], [], color="gray", marker="o", ls="None",
                       markersize=5, label="Mean loss rate"),
-    ], xlabel=r"$Q_x$", ylabel=r"$Q_y$")
-    ax.set_title(f"Loss rate on trajectory — {map_case}", fontsize=12)
+    ], xlabel=r"$Q_x$", ylabel=r"$Q_y$", legend_fontsize=16)
     finalize_colorbar_heights(fig, ax, [cax_d, cax_wp])
     return fig
 
@@ -579,8 +578,7 @@ def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan)
         for _, (m, _, lbl) in thresh_styles.items()
     ]
     td.finalize(ax, extra_handles=thresh_handles,
-                xlabel=r"$Q_x$", ylabel=r"$Q_y$")
-    ax.set_title(f"Intensity on trajectory — {map_case}", fontsize=12)
+                xlabel=r"$Q_x$", ylabel=r"$Q_y$", legend_fontsize=16)
     finalize_colorbar_heights(fig, ax, [cax_wp, cax_i])
     return fig
 
