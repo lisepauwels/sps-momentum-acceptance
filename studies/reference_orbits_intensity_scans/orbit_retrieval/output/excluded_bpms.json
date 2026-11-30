@@ -1,0 +1,19 @@
+{
+  "BPCE.21604.V": "no data 20251010_micado_corr, no data 20251010_no_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPCE.21706.H": "no data 20251010_micado_corr, no data 20251010_no_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPCE.21706.V": "no data 20251010_micado_corr, no data 20251010_no_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPCE.21803.H": "no data 20251010_micado_corr, no data 20251010_no_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPCE.21931.V": "no data 20251010_micado_corr, no data 20251010_no_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPCE.41801.V": "no data 20251010_micado_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPCN.22708.V": "3sigma 20251010_micado_corr, 3sigma 20251010_no_corr, 3sigma 20251010_svd_corr, 3sigma 20251010_zero_corr",
+  "BPH.11831.H": "3sigma 20251010_svd_corr",
+  "BPH.22008.H": "no data 20251010_micado_corr, no data 20251010_no_corr, no data 20251010_svd_corr, no data 20251010_zero_corr",
+  "BPH.31408.H": "3sigma 20251010_zero_corr",
+  "BPH.41208.H": "3sigma 20251010_micado_corr, 3sigma 20251010_no_corr, 3sigma 20251010_svd_corr, 3sigma 20251010_zero_corr",
+  "BPH.41408.H": "3sigma 20251010_svd_corr",
+  "BPH.62008.H": "faulty",
+  "BPH.62208.H": "3sigma 20251010_svd_corr",
+  "BPH.63008.H": "faulty",
+  "BPH.63608.H": "offset",
+  "BPV.30308.V": "3sigma 20251010_micado_corr, 3sigma 20251010_no_corr, 3sigma 20251010_svd_corr, 3sigma 20251010_zero_corr"
+}

@@ -1,0 +1,117 @@
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10643/36381 [00:00<00:00, 106419.45it/s]Loading line from dict:  59%|█████▊    | 21285/36381 [00:00<00:00, 73413.24it/s] Loading line from dict:  80%|████████  | 29216/36381 [00:00<00:00, 68921.41it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 67852.60it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_no_corr: 93 H / 92 V BPMs, optics {'qx': 20.13, 'qy': 20.18, 'xix': 0.5, 'xiy': 0.5}
+Matching: model call n. 1 penalty = 1.0372e-01              Matching: model call n. 2 penalty = 1.0372e-01              Matching: model call n. 3 penalty = 1.0402e-01              Matching: model call n. 4 penalty = 1.0375e-01              Matching: model call n. 5 penalty = 1.0345e-01              Matching: model call n. 6 penalty = 1.0179e-01              Matching: model call n. 7 penalty = 1.0372e-01              Matching: model call n. 8 penalty = 5.7268e-05                 it 0: residual rms H 0.645  V 0.411 mm, delta 2.67e-04
+Matching: model call n. 1 penalty = 6.0263e-04              Matching: model call n. 2 penalty = 6.0263e-04              Matching: model call n. 3 penalty = 8.7415e-04              Matching: model call n. 4 penalty = 5.8185e-04              Matching: model call n. 5 penalty = 2.0584e-03              Matching: model call n. 6 penalty = 1.5175e-03              Matching: model call n. 7 penalty = 6.0263e-04              Matching: model call n. 8 penalty = 5.7252e-07                 it 1: residual rms H 0.643  V 0.410 mm, delta 2.67e-04
+                              0
+date           20251010_no_corr
+shift_config                 q1
+quad_seed                     1
+sext_seed                  None
+delta                   0.00027
+res_rms_x_mm            0.64271
+res_rms_y_mm            0.41032
+res_max_x_mm            1.64391
+res_max_y_mm            0.97595
+quad_rms_x_um         187.00653
+quad_rms_y_um         191.20371
+quad_max_x_um         516.09331
+quad_max_y_um         558.62971
+qx                        20.13
+qy                        20.18
+dqx                      10.065
+dqy                       10.09
+c_minus                 0.00706
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10472/36381 [00:00<00:00, 104650.99it/s]Loading line from dict:  58%|█████▊    | 20938/36381 [00:00<00:00, 70939.35it/s] Loading line from dict:  79%|███████▉  | 28652/36381 [00:00<00:00, 66324.59it/s]Loading line from dict:  98%|█████████▊| 35585/36381 [00:00<00:00, 58775.55it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 64290.93it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_zero_corr: 93 H / 92 V BPMs, optics {'qx': 20.13, 'qy': 20.18, 'xix': 0.5, 'xiy': 0.5}
+Matching: model call n. 1 penalty = 6.6925e-02              Matching: model call n. 2 penalty = 6.6925e-02              Matching: model call n. 3 penalty = 6.7203e-02              Matching: model call n. 4 penalty = 6.7030e-02              Matching: model call n. 5 penalty = 6.7047e-02              Matching: model call n. 6 penalty = 6.4970e-02              Matching: model call n. 7 penalty = 6.6925e-02              Matching: model call n. 8 penalty = 2.2765e-05                 it 0: residual rms H 0.661  V 0.416 mm, delta 2.86e-04
+Matching: model call n. 1 penalty = 1.4704e-03              Matching: model call n. 2 penalty = 1.4704e-03              Matching: model call n. 3 penalty = 1.7870e-03              Matching: model call n. 4 penalty = 1.4854e-03              Matching: model call n. 5 penalty = 1.9674e-03              Matching: model call n. 6 penalty = 1.0814e-03              Matching: model call n. 7 penalty = 1.4704e-03              Matching: model call n. 8 penalty = 1.8919e-06                 it 1: residual rms H 0.653  V 0.410 mm, delta 2.87e-04
+Matching: model call n. 1 penalty = 6.1491e-05              Matching: model call n. 2 penalty = 6.1491e-05              Matching: model call n. 3 penalty = 3.7288e-04              Matching: model call n. 4 penalty = 2.9972e-04              Matching: model call n. 5 penalty = 2.0488e-03              Matching: model call n. 6 penalty = 2.0368e-03              Matching: model call n. 7 penalty = 6.1491e-05              Matching: model call n. 8 penalty = 9.6349e-07                 it 2: residual rms H 0.653  V 0.410 mm, delta 2.87e-04
+                                0
+date           20251010_zero_corr
+shift_config                   q1
+quad_seed                       1
+sext_seed                    None
+delta                     0.00029
+res_rms_x_mm              0.65253
+res_rms_y_mm              0.41023
+res_max_x_mm              1.71915
+res_max_y_mm              0.96545
+quad_rms_x_um           191.77321
+quad_rms_y_um           191.25715
+quad_max_x_um           604.02171
+quad_max_y_um           553.25643
+qx                          20.13
+qy                          20.18
+dqx                        10.065
+dqy                         10.09
+c_minus                   0.00713
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10557/36381 [00:00<00:00, 105526.83it/s]Loading line from dict:  58%|█████▊    | 21110/36381 [00:00<00:00, 72388.68it/s] Loading line from dict:  80%|███████▉  | 28946/36381 [00:00<00:00, 67222.44it/s]Loading line from dict:  99%|█████████▉| 35959/36381 [00:00<00:00, 60268.75it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 65676.30it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_micado_corr: 93 H / 92 V BPMs, optics {'qx': 20.13, 'qy': 20.18, 'xix': 0.5, 'xiy': 0.5}
+Matching: model call n. 1 penalty = 7.7134e-02              Matching: model call n. 2 penalty = 7.7134e-02              Matching: model call n. 3 penalty = 7.7421e-02              Matching: model call n. 4 penalty = 7.7219e-02              Matching: model call n. 5 penalty = 7.7098e-02              Matching: model call n. 6 penalty = 7.5156e-02              Matching: model call n. 7 penalty = 7.7134e-02              Matching: model call n. 8 penalty = 4.7267e-05                 it 0: residual rms H 0.660  V 0.412 mm, delta 2.85e-04
+Matching: model call n. 1 penalty = 5.9774e-04              Matching: model call n. 2 penalty = 5.9774e-04              Matching: model call n. 3 penalty = 9.1061e-04              Matching: model call n. 4 penalty = 6.2609e-04              Matching: model call n. 5 penalty = 1.9022e-03              Matching: model call n. 6 penalty = 1.5177e-03              Matching: model call n. 7 penalty = 5.9774e-04              Matching: model call n. 8 penalty = 2.9306e-07                 it 1: residual rms H 0.657  V 0.412 mm, delta 2.86e-04
+                                  0
+date           20251010_micado_corr
+shift_config                     q1
+quad_seed                         1
+sext_seed                      None
+delta                       0.00029
+res_rms_x_mm                0.65653
+res_rms_y_mm                0.41151
+res_max_x_mm                1.82331
+res_max_y_mm                 0.9741
+quad_rms_x_um             192.40536
+quad_rms_y_um             194.09921
+quad_max_x_um             540.73359
+quad_max_y_um              568.6992
+qx                            20.13
+qy                            20.18
+dqx                          10.065
+dqy                           10.09
+c_minus                     0.00696
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▊       | 10458/36381 [00:00<00:00, 104513.07it/s]Loading line from dict:  57%|█████▋    | 20910/36381 [00:00<00:00, 58091.29it/s] Loading line from dict:  76%|███████▋  | 27820/36381 [00:00<00:00, 58488.41it/s]Loading line from dict:  94%|█████████▍| 34279/36381 [00:00<00:00, 53822.02it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 58419.17it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_svd_corr: 93 H / 92 V BPMs, optics {'qx': 20.13, 'qy': 20.18, 'xix': 0.5, 'xiy': 0.5}
+Matching: model call n. 1 penalty = 1.4035e-01              Matching: model call n. 2 penalty = 1.4035e-01              Matching: model call n. 3 penalty = 1.4062e-01              Matching: model call n. 4 penalty = 1.4035e-01              Matching: model call n. 5 penalty = 1.4009e-01              Matching: model call n. 6 penalty = 1.3844e-01              Matching: model call n. 7 penalty = 1.4035e-01              Matching: model call n. 8 penalty = 8.5043e-05                 it 0: residual rms H 0.625  V 0.411 mm, delta 2.80e-04
+Matching: model call n. 1 penalty = 7.2334e-04              Matching: model call n. 2 penalty = 7.2334e-04              Matching: model call n. 3 penalty = 9.7654e-04              Matching: model call n. 4 penalty = 7.0404e-04              Matching: model call n. 5 penalty = 2.2071e-03              Matching: model call n. 6 penalty = 1.3969e-03              Matching: model call n. 7 penalty = 7.2334e-04              Matching: model call n. 8 penalty = 1.9943e-06                 it 1: residual rms H 0.624  V 0.411 mm, delta 2.80e-04
+                               0
+date           20251010_svd_corr
+shift_config                  q1
+quad_seed                      1
+sext_seed                   None
+delta                    0.00028
+res_rms_x_mm             0.62424
+res_rms_y_mm             0.41065
+res_max_x_mm             1.58846
+res_max_y_mm             0.97143
+quad_rms_x_um          137.80906
+quad_rms_y_um          191.69013
+quad_max_x_um          540.75204
+quad_max_y_um          558.10221
+qx                         20.13
+qy                         20.18
+dqx                       10.065
+dqy                        10.09
+c_minus                  0.00697
+20251010_no_corr: ['q1__none', 'q1__qr2']
+20251010_zero_corr: ['q1__none', 'q1__qr2']
+20251010_micado_corr: ['q1__none', 'q1__qr2']
+20251010_svd_corr: ['q1__none', 'q1__qr2']
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▊       | 10454/36381 [00:00<00:00, 104511.69it/s]Loading line from dict:  57%|█████▋    | 20906/36381 [00:00<00:00, 69046.04it/s] Loading line from dict:  78%|███████▊  | 28492/36381 [00:00<00:00, 64371.23it/s]Loading line from dict:  97%|█████████▋| 35260/36381 [00:00<00:00, 57722.04it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 63118.93it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_no_corr {'config': 'q1__none', 'qx': np.float64(20.13), 'qy': np.float64(20.18), 'res_rms_x_mm': np.float64(0.64271), 'res_rms_y_mm': np.float64(0.41032), 'cminus_xsuite': np.float64(0.00706)}
+20251010_no_corr {'config': 'q1__qr2', 'qx': np.float64(20.12982), 'qy': np.float64(20.18017), 'res_rms_x_mm': np.float64(0.64313), 'res_rms_y_mm': np.float64(0.41092), 'cminus_xsuite': np.float64(0.00923)}
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10471/36381 [00:00<00:00, 104654.71it/s]Loading line from dict:  58%|█████▊    | 20937/36381 [00:00<00:00, 70006.67it/s] Loading line from dict:  79%|███████▊  | 28590/36381 [00:00<00:00, 64324.84it/s]Loading line from dict:  97%|█████████▋| 35343/36381 [00:00<00:00, 57587.01it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 63131.64it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_zero_corr {'config': 'q1__none', 'qx': np.float64(20.13), 'qy': np.float64(20.18), 'res_rms_x_mm': np.float64(0.65253), 'res_rms_y_mm': np.float64(0.41023), 'cminus_xsuite': np.float64(0.00713)}
+20251010_zero_corr {'config': 'q1__qr2', 'qx': np.float64(20.12981), 'qy': np.float64(20.18017), 'res_rms_x_mm': np.float64(0.65301), 'res_rms_y_mm': np.float64(0.41117), 'cminus_xsuite': np.float64(0.00934)}
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▊       | 10456/36381 [00:00<00:00, 104509.02it/s]Loading line from dict:  57%|█████▋    | 20907/36381 [00:00<00:00, 70540.37it/s] Loading line from dict:  79%|███████▊  | 28591/36381 [00:00<00:00, 65819.20it/s]Loading line from dict:  98%|█████████▊| 35478/36381 [00:00<00:00, 58724.36it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 64187.59it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_micado_corr {'config': 'q1__none', 'qx': np.float64(20.13), 'qy': np.float64(20.18), 'res_rms_x_mm': np.float64(0.65653), 'res_rms_y_mm': np.float64(0.41151), 'cminus_xsuite': np.float64(0.00696)}
+20251010_micado_corr {'config': 'q1__qr2', 'qx': np.float64(20.12982), 'qy': np.float64(20.18017), 'res_rms_x_mm': np.float64(0.65689), 'res_rms_y_mm': np.float64(0.41192), 'cminus_xsuite': np.float64(0.00916)}
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]Loading line from dict:  29%|██▉       | 10461/36381 [00:00<00:00, 104605.61it/s]Loading line from dict:  58%|█████▊    | 20922/36381 [00:00<00:00, 59051.28it/s] Loading line from dict:  77%|███████▋  | 27892/36381 [00:00<00:00, 58909.41it/s]Loading line from dict:  94%|█████████▍| 34358/36381 [00:00<00:00, 54200.57it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 58794.15it/s]
+Done loading line from dict.           
+Matching: model call n. 1 penalty = 3.5803e+00              Matching: model call n. 2 penalty = 3.5803e+00              Matching: model call n. 3 penalty = 3.5805e+00              Matching: model call n. 4 penalty = 3.5803e+00              Matching: model call n. 5 penalty = 3.5792e+00              Matching: model call n. 6 penalty = 3.5786e+00              Matching: model call n. 7 penalty = 3.5803e+00              Matching: model call n. 8 penalty = 9.9028e-04              20251010_svd_corr {'config': 'q1__none', 'qx': np.float64(20.13), 'qy': np.float64(20.18), 'res_rms_x_mm': np.float64(0.62424), 'res_rms_y_mm': np.float64(0.41065), 'cminus_xsuite': np.float64(0.00697)}
+20251010_svd_corr {'config': 'q1__qr2', 'qx': np.float64(20.12982), 'qy': np.float64(20.18017), 'res_rms_x_mm': np.float64(0.62469), 'res_rms_y_mm': np.float64(0.41095), 'cminus_xsuite': np.float64(0.00914)}
