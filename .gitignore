@@ -32,3 +32,7 @@ LossLocationFiles/
 # New error model sweep maps (small, needed to run analysis)
 !prototyping/new_model_sweeps/maps/
 !prototyping/new_model_sweeps/maps/**/*.npz
+
+# Post-processing notebook of the orbit intensity scans (combined death turns local only)
+!studies/orbit_intensity_scans/results/
+studies/orbit_intensity_scans/results/combined/

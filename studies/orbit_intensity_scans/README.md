@@ -31,3 +31,28 @@ and/or sextupole rolls (quad rolls fitted on 19 August to the measured |C⁻| = 
 
 RF: only `actcse.31632` is on (3 MV, 200 MHz). The fitted momentum offset δ of the configurations is not
 used (tracking around δ = 0). After re-running the orbit model, copy the new `configs.json` files here.
+
+## Results
+
+`results/combine_and_plot.ipynb` (run from `results/`, any env with numpy/pandas/matplotlib, e.g. `xcoll`):
+
+1. **Combine:** the `death_turns_*.json` of all `job_*` folders of the scan on EOS
+   (`~/mnt/eos/Simulations/MomentumAcceptance/orbit_intensity_scans/studies/orbit_intensity_scan/config_scan`)
+   into one `results/combined/death_turns_<...>_<plane>.json.gz` per case (`at_turn` of all jobs, jobs used,
+   `optics_matched`), with `combined_index.json` listing the jobs already combined. Incremental, so it can be
+   re-run while the scan is running. `UPDATE = False` skips it (EOS not needed) and plots what is combined.
+2. **MD:** `results/md_20250616_intensity_vs_delta.json`, the 16 June 2025 chroma scan (BCT intensity vs δ per
+   shot, ξ = 0.5 / 0.7 / 1.0, DPpos / DPneg), made on SWAN by `momentum_acceptance_retrieve.ipynb` next to
+   `eos-collimation/MDs/SPS_collimation_and_losses/momentum_acceptance.ipynb` (same method as that notebook).
+   The debunched shots are left out; each curve starts at injection. MD midpoints: the 50 % midpoint of each shot.
+3. **Plots**, with the MD on top, in `results/Figures/` (not committed):
+   - `<date>_<config>/intensity_vs_delta.png`: normalised intensity vs δ, simulation solid, MD dashed,
+     ξ = 0.5 / 0.7 / 1.0 in blue / green / red;
+   - `<date>_<config>/{midpoints,acceptance,centre}_vs_xi.png` (helpers of `helper_functions/intensity_helpers`);
+   - `midpoints.csv`: δ₅₀ DPpos / DPneg, acceptance and centre of every configuration and ξ;
+   - `overview_midpoints_acceptance.png`: δ₅₀ DPpos, |δ₅₀| DPneg and acceptance of all configurations,
+     grouped by date, with the MD mean ± std as bands.
+
+Particles alive at the end (`at_turn == 6000`) are not counted as lost; the intensity is normalised to the
+particles of the jobs combined so far. δ of the simulation: `df_to_delta(turn × |sweep_per_turn|)`.
+`results/combined/` is git-ignored.

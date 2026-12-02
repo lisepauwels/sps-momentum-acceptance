@@ -26,6 +26,8 @@ sps-momentum-acceptance/
     offmom_bump_scans/     off-momentum bump scan study
     tune_diagram_variations/
     plots_md_intensity/    MD intensity overlay plots
+    orbit_intensity_scans/ RF-sweep scans of the orbit-model configurations (HTCondor), results/ notebook
+    reference_orbits_intensity_scans/  2025 reference orbits: retrieval and orbit matching
   prototyping/
     new_model_sweeps/      new fitted error model sweep maps and plots
     coupling_tests/        octupole / quad-shift orbit-distortion studies (see below)
