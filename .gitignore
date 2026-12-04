@@ -36,3 +36,5 @@ LossLocationFiles/
 # Post-processing notebook of the orbit intensity scans (combined death turns local only)
 !studies/orbit_intensity_scans/results/
 studies/orbit_intensity_scans/results/combined/
+!studies/orbit_intensity_scans/results/Figures/
+!studies/orbit_intensity_scans/results/Figures/**
