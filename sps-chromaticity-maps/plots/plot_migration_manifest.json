@@ -1,0 +1,227 @@
+{
+  "plots_root": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots",
+  "copied_count": 44,
+  "symlink_removed": true,
+  "copies": [
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/ChromaScanX/WithErrors/tune_diagram_WithErrors_intensityscan2_coupled_xi.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/with_errors/tune_diagram_WithErrors_intensityscan2_coupled_xi.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/ChromaScanX/WithErrors/tune_diagram_WithErrors_selected_coupled_xi.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/with_errors/tune_diagram_WithErrors_selected_coupled_xi.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/ChromaScanX/WithErrors_quadrupole_b6/tune_diagram_WithErrors_quadrupole_b6_intensityscan2_coupled_xi.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/with_errors/quadrupole_b6/tune_diagram_WithErrors_quadrupole_b6_intensityscan2_coupled_xi.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/ChromaScanX/WithoutErrors/tune_diagram_WithoutErrors_intensityscan2_coupled_xi.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/without_errors/tune_diagram_WithoutErrors_intensityscan2_coupled_xi.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/SinglePointMachine/WithErrors/tune_diagram_WithErrors_xix-1.500_xiy-1.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/single_point_machine/with_errors/tune_diagram_WithErrors_xix-1.500_xiy-1.500.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/SinglePointMachine/WithErrors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/single_point_machine/with_errors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/SinglePointMachine/WithoutErrors/tune_diagram_WithoutErrors_xix-1.500_xiy-1.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/single_point_machine/without_errors/tune_diagram_WithoutErrors_xix-1.500_xiy-1.500.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/SweepTrajectoryMaps/SinglePointMachine/WithoutErrors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/single_point_machine/without_errors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "source_group": "repo_local"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/Simplified/tune_diagram_Simplified.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/simplified/tune_diagram_Simplified.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/Simplified/tune_diagram_Simplified_machine_offset.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/simplified/tune_diagram_Simplified_machine_offset.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/WithErrors/tune_diagram_WithErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/with_errors/tune_diagram_WithErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/WithErrors/tune_diagram_WithErrors_machine_offset.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/with_errors/tune_diagram_WithErrors_machine_offset.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/WithoutErrors/tune_diagram_WithoutErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/without_errors/tune_diagram_WithoutErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/WithoutErrors/tune_diagram_WithoutErrors_intensityscan2_coupled_xi.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/without_errors/tune_diagram_WithoutErrors_intensityscan2_coupled_xi__from_legacy_symlink_target.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanX/WithoutErrors/tune_diagram_WithoutErrors_machine_offset.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_x/without_errors/tune_diagram_WithoutErrors_machine_offset.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanY/Simplified/tune_diagram_Simplified.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_y/simplified/tune_diagram_Simplified.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanY/Simplified/tune_diagram_Simplified_machine_offset.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_y/simplified/tune_diagram_Simplified_machine_offset.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanY/WithErrors/tune_diagram_WithErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_y/with_errors/tune_diagram_WithErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanY/WithErrors/tune_diagram_WithErrors_machine_offset.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_y/with_errors/tune_diagram_WithErrors_machine_offset.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanY/WithoutErrors/tune_diagram_WithoutErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_y/without_errors/tune_diagram_WithoutErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/ChromaScanY/WithoutErrors/tune_diagram_WithoutErrors_machine_offset.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/chroma_scan_y/without_errors/tune_diagram_WithoutErrors_machine_offset.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/Simplified/tune_diagram_Simplified.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/simplified/tune_diagram_Simplified.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/Simplified/tune_diagram_Simplified_xix0.500_xiy0.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/simplified/tune_diagram_Simplified_xix0.500_xiy0.500.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/Simplified/tune_diagram_Simplified_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/simplified/tune_diagram_Simplified_xix0.505_xiy0.300.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/WithErrors/tune_diagram_WithErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/with_errors/tune_diagram_WithErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/WithErrors/tune_diagram_WithErrors_xix0.500_xiy0.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/with_errors/tune_diagram_WithErrors_xix0.500_xiy0.500.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/WithErrors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/with_errors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/WithoutErrors/tune_diagram_WithoutErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/without_errors/tune_diagram_WithoutErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/WithoutErrors/tune_diagram_WithoutErrors_xix0.500_xiy0.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/without_errors/tune_diagram_WithoutErrors_xix0.500_xiy0.500.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QxScan/WithoutErrors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qx_scan/without_errors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/Simplified/tune_diagram_Simplified.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/simplified/tune_diagram_Simplified.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/Simplified/tune_diagram_Simplified_xix0.500_xiy0.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/simplified/tune_diagram_Simplified_xix0.500_xiy0.500.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/Simplified/tune_diagram_Simplified_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/simplified/tune_diagram_Simplified_xix0.505_xiy0.300.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/WithErrors/tune_diagram_WithErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/with_errors/tune_diagram_WithErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/WithErrors/tune_diagram_WithErrors_xix0.500_xiy0.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/with_errors/tune_diagram_WithErrors_xix0.500_xiy0.500.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/WithErrors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/with_errors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/WithoutErrors/tune_diagram_WithoutErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/without_errors/tune_diagram_WithoutErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/WithoutErrors/tune_diagram_WithoutErrors_xix0.500_xiy0.500.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/without_errors/tune_diagram_WithoutErrors_xix0.500_xiy0.500.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/QyScan/WithoutErrors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/qy_scan/without_errors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/SinglePointMachine/WithErrors/tune_diagram_WithErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/single_point_machine/with_errors/tune_diagram_WithErrors_xix0.505_xiy0.300__from_legacy_symlink_target.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/SinglePointMachine/WithoutErrors/tune_diagram_WithoutErrors_xix0.505_xiy0.300.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/single_point_machine/without_errors/tune_diagram_WithoutErrors_xix0.505_xiy0.300__from_legacy_symlink_target.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/tune_diagram_Simplified.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/legacy_misc/tune_diagram_Simplified.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/tune_diagram_WithErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/legacy_misc/tune_diagram_WithErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    },
+    {
+      "source": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/tune_scan_workflow/SweepTrajectoryMaps/tune_diagram_WithoutErrors.pdf",
+      "dest": "/Users/lisepauwels/phd/code/sps-momentum-acceptance/sps-chromaticity-maps/plots/legacy_misc/tune_diagram_WithoutErrors.pdf",
+      "source_group": "legacy_symlink_target"
+    }
+  ]
+}
