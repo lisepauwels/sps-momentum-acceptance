@@ -52,6 +52,10 @@ used (tracking around δ = 0). After re-running the orbit model, copy the new `c
    - `midpoints.csv`: δ₅₀ DPpos / DPneg, acceptance and centre of every configuration and ξ;
    - `overview_midpoints_acceptance.png`: δ₅₀ DPpos, |δ₅₀| DPneg and acceptance of all configurations,
      grouped by date, with the MD mean ± std as bands.
+   - `<date>_<config>_xi_<xi>.png` (last cell, `plot_single(config, xi, sim_label=..., title=...)`): one
+     configuration at one ξ for presentations, simulation against the mean ± 1σ of the MD shots, δ₅₀ of
+     each side marked, centre and acceptance written. Made for `20260526/q1__qr2` at ξ = 1.0 (quad shifts
+     + medium quad rolls): δ₅₀ +6.82 / −3.75e-3 against MD +6.47 / −4.18e-3 (15–16 of 50 jobs).
 
 Particles alive at the end (`at_turn == 6000`) are not counted as lost; the intensity is normalised to the
 particles of the jobs combined so far. δ of the simulation: `df_to_delta(turn × |sweep_per_turn|)`.

@@ -31,6 +31,14 @@ Skipped (SVD correction at another emittance or intensity than the other correct
 `REF_SVD_CORR_1.2_1.6` (1.2 µm, but 1.6e11). The kept `REF_SVD_CORR_1.2_0.8` is the one shown as "SVD
 Correction" next to the other corrections in `Analysis.ipynb`.
 
+## Retrieval and matching
+
+`orbit_retrieval/`: the closed orbit of each group, fetched on SWAN (cells "2025 reference orbits" of
+EOS `get_nxcals_data/BPMALPS_large_array_SWAN.ipynb`, cycle list `orbit_2025/cycles.csv`), copied to
+`data/bpms/data` by `import_swan.py` (`--cycles FILE` for another cycle list, e.g. the 16 June 2025 one of
+`../20250616_orbit_scan`), then `analyse_orbits.py`. `orbit_matching/`: see its README. Both are reused
+by `../20250616_orbit_scan`.
+
 ## Notes
 
 - **Discarded: POS of 5 Sep (all 8 shots, 18:13–18:18) and 10 Oct 12:11 (2 shots).** Too sharp a

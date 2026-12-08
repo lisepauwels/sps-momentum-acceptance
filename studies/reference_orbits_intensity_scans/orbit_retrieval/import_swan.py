@@ -9,7 +9,7 @@ then fill beam_present / crates_saved of each timestamp table with data_treatmen
 as fetch_data.py does. A cycle is copied when its three files are on EOS and it is not yet
 complete locally (crates_saved != True), or with --force.
 
-    python import_swan.py [--eos DIR] [--force]
+    python import_swan.py [--eos DIR] [--cycles FILE] [--force]
 then: python analyse_orbits.py
 """
 from __future__ import annotations
@@ -32,9 +32,10 @@ KINDS = ("bct", "bpms_H", "bpms_V")
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--eos", type=Path, default=EOS)
+    ap.add_argument("--cycles", default="cycles.csv", help="cycle list in --eos (default cycles.csv)")
     ap.add_argument("--force", action="store_true", help="copy even if the cycle is complete locally")
     a = ap.parse_args()
-    cycles = pd.read_csv(a.eos / "cycles.csv", dtype=str)
+    cycles = pd.read_csv(a.eos / a.cycles, dtype=str)
     for (md, grp), sub in cycles.groupby(["md_date", "group"], sort=False):
         table = io_data.DATA_ROOT / md / grp / "timestamp_table.csv"
         df = pd.read_csv(table, dtype={"beam_present": "object", "crates_saved": "object"})

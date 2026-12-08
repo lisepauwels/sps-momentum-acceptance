@@ -28,6 +28,7 @@ sps-momentum-acceptance/
     plots_md_intensity/    MD intensity overlay plots
     orbit_intensity_scans/ RF-sweep scans of the orbit-model configurations (HTCondor), results/ notebook
     reference_orbits_intensity_scans/  2025 reference orbits: retrieval and orbit matching
+    20250616_orbit_scan/   closed orbit of the 16 Jun 2025 chroma scan, matched in Xsuite, vs the 2026 dates
   prototyping/
     new_model_sweeps/      new fitted error model sweep maps and plots
     coupling_tests/        octupole / quad-shift orbit-distortion studies (see below)
@@ -96,6 +97,7 @@ and `prototyping/new_model_sweeps/generate_sweep_map.py`.
 | `generate_intensityscan2_missing_without_errors_maps.py` | Generate sweep maps for study chroma points |
 | `plot_*.py` | Individual figure scripts (called by generate_figures.py) |
 | `data/midpoints_MD.json` | Real machine δ₅₀ midpoints from 2025-06-16 MD |
+| `plot_presentation_md_vs_no_errors.py` | Two presentation figures: MD mean ± 1σ per ξ, then MD mean (light, dashed) vs simulation without errors |
 | `archive/` | Old scan_cfg-API plotting modules (no longer used) |
 
 Simulation results (gzip files) live in `sps-simulations/momentum-acceptance/intensity_scan2/study_results/`.
