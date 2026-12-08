@@ -60,7 +60,7 @@ Canonical location: `helper_functions/tune_diagram_helpers/`
 |--------|---------|
 | `TuneScan.py` | Generate tune maps (.npz) |
 | `PlotTuneMaps.py` | Replot sweep figures from saved maps |
-| `PlotMDIntensity.py` | Compare MD intensity data with saved maps |
+| `PlotMDIntensity.py` | Compare MD intensity data with saved maps (plot 2: `show_working_points` / `show_thresholds` flags) |
 | `workflow_common.py` | Scan definitions, map roots, naming rules |
 | `tune_diagram.py` | TuneDiagram and TuneMap classes |
 | `generate_single_machine_tune_map.py` | Single working-point machine map |
