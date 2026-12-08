@@ -505,8 +505,14 @@ def plot1_sized_by_loss(all_data, scan_vals, map_case, cbar_label, scan):
 # Plot 2 — Tune diagram: mean only, coloured by intensity, + thresholds
 # ──────────────────────────────────────────────────────────────────────────────
 
-def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan):
-    fig, ax, td, (cax_wp, cax_i) = _td_and_fig(scan, scan_vals, n_cbars=2)
+def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan,
+                                show_working_points=True, show_thresholds=True):
+    if show_working_points:
+        fig, ax, td, (cax_wp, cax_i) = _td_and_fig(scan, scan_vals, n_cbars=2)
+    else:
+        # No working-point markers -> the Qx colorbar would map to nothing visible
+        fig, ax, td, (cax_i,) = _td_and_fig(scan, scan_vals, n_cbars=1)
+        cax_wp = None
 
     wp_cmap = cm.viridis
     wp_norm = Normalize(vmin=scan_vals[0], vmax=scan_vals[-1])
@@ -541,7 +547,7 @@ def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan)
         last_sc = sc
 
         # Intensity threshold markers (75%, 50%, 25%)
-        for thresh, (marker, ms, _) in thresh_styles.items():
+        for thresh, (marker, ms, _) in (thresh_styles.items() if show_thresholds else ()):
             crossings = _threshold_delta(delta_c, int_mean, thresh)
             for d_cross in crossings:
                 qx_cross, qy_cross = tm(np.clip(d_cross * 1e-3, tm.delta_min, tm.delta_max))
@@ -550,9 +556,10 @@ def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan)
                            edgecolors="k")
 
         # Working point at δ=0
-        qx_wp, qy_wp = tm(0.0)
-        ax.scatter(qx_wp, qy_wp, color=color, zorder=5,
-                   s=40, edgecolors="k", linewidths=0.5)
+        if show_working_points:
+            qx_wp, qy_wp = tm(0.0)
+            ax.scatter(qx_wp, qy_wp, color=color, zorder=5,
+                       s=40, edgecolors="k", linewidths=0.5)
 
     # Intensity colorbar (inner)
     if last_sc is not None:
@@ -561,14 +568,15 @@ def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan)
         cbar_i.ax.tick_params(labelsize=14)
 
     # working-point colorbar (outer)
-    sm = cm.ScalarMappable(cmap=wp_cmap, norm=wp_norm)
-    sm.set_array([])
-    cbar_wp = fig.colorbar(sm, cax=cax_wp)
-    cbar_wp.set_label(cbar_label, fontsize=16)
-    cbar_wp.ax.tick_params(labelsize=14)
-    ticks = np.linspace(scan_vals[0], scan_vals[-1], 7)
-    cbar_wp.set_ticks(ticks)
-    cbar_wp.set_ticklabels([f"{v:.3f}" for v in ticks])
+    if cax_wp is not None:
+        sm = cm.ScalarMappable(cmap=wp_cmap, norm=wp_norm)
+        sm.set_array([])
+        cbar_wp = fig.colorbar(sm, cax=cax_wp)
+        cbar_wp.set_label(cbar_label, fontsize=16)
+        cbar_wp.ax.tick_params(labelsize=14)
+        ticks = np.linspace(scan_vals[0], scan_vals[-1], 7)
+        cbar_wp.set_ticks(ticks)
+        cbar_wp.set_ticklabels([f"{v:.3f}" for v in ticks])
 
     # Threshold legend (one entry per threshold, colour-neutral)
     thresh_handles = [
@@ -576,10 +584,10 @@ def plot2_coloured_by_intensity(all_data, scan_vals, map_case, cbar_label, scan)
                       markersize=4, markeredgecolor="k",
                       markeredgewidth=0.5, label=f"I = {lbl}")
         for _, (m, _, lbl) in thresh_styles.items()
-    ]
+    ] if show_thresholds else []
     td.finalize(ax, extra_handles=thresh_handles,
                 xlabel=r"$Q_x$", ylabel=r"$Q_y$", legend_fontsize=16)
-    finalize_colorbar_heights(fig, ax, [cax_wp, cax_i])
+    finalize_colorbar_heights(fig, ax, [c for c in (cax_wp, cax_i) if c is not None])
     return fig
 
 
