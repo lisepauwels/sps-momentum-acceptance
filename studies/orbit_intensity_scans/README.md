@@ -45,7 +45,7 @@ used (tracking around δ = 0). After re-running the orbit model, copy the new `c
    shot, ξ = 0.5 / 0.7 / 1.0, DPpos / DPneg), made on SWAN by `momentum_acceptance_retrieve.ipynb` next to
    `eos-collimation/MDs/SPS_collimation_and_losses/momentum_acceptance.ipynb` (same method as that notebook).
    The debunched shots are left out; each curve starts at injection. MD midpoints: the 50 % midpoint of each shot.
-3. **Plots**, with the MD on top, in `results/Figures/` (not committed):
+3. **Plots**, with the MD on top, in `results/Figures/` (tracked as a backup):
    - `<date>_<config>/intensity_vs_delta.png`: normalised intensity vs δ, simulation solid, MD dashed,
      ξ = 0.5 / 0.7 / 1.0 in blue / green / red;
    - `<date>_<config>/{midpoints,acceptance,centre}_vs_xi.png` (helpers of `helper_functions/intensity_helpers`);
@@ -56,6 +56,19 @@ used (tracking around δ = 0). After re-running the orbit model, copy the new `c
      configuration at one ξ for presentations, simulation against the mean ± 1σ of the MD shots, δ₅₀ of
      each side marked, centre and acceptance written. Made for `20260526/q1__qr2` at ξ = 1.0 (quad shifts
      + medium quad rolls): δ₅₀ +6.82 / −3.75e-3 against MD +6.47 / −4.18e-3 (15–16 of 50 jobs).
+     With `ref_curves=IS2_LINEAR[xi]`: the initial model (intensity_scan2, no errors) red dashed on top
+     (`<date>_<config>_xi_<xi>_vs_initial.png`).
+   - `<date>_<config>_xi_<xi>_vs_initial_q{x,y}.png` (`plot_single_qx(..., plane_q="x"|"y")`): the same
+     curves against Q_x or Q_y instead of δ, through tune maps δ → (Q_x, Q_y): the new model and the MD with
+     the map of the configuration, the initial model with its own map (`sps-chromaticity-maps`).
+     `new_map="errors_only"`: the map without orbit and rolls (`..._qx_map_errors_only.png`);
+     `resonances=((m, n, p), ...)`: dashed lines where each model's tune path crosses m Q_x + n Q_y = p
+     (none by default).
+   - `<date>_<config>_xi_<xi>_tune_diagram.png` (`plot_losses_tune_diagram`): the new model's losses in the
+     tune diagram, the tune path (Q_x(δ), Q_y(δ)) of the δ scan coloured by the lost fraction.
+
+   Tune maps: `scripts/generate_tune_map.py <date>/<config> <xi> [--no-config]` (run from
+   `studies/orbit_intensity_scans/`), into `results/tune_maps/` (`.npz`, git-ignored: re-generate them).
 
 Particles alive at the end (`at_turn == 6000`) are not counted as lost; the intensity is normalised to the
 particles of the jobs combined so far. δ of the simulation: `df_to_delta(turn × |sweep_per_turn|)`.
