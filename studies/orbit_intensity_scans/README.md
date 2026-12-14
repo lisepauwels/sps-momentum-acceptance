@@ -85,9 +85,17 @@ MD: `results/md_20250616_intensity_vs_delta.json`, the 16 June 2025 chroma scan 
 `eos-collimation/MDs/SPS_collimation_and_losses/momentum_acceptance.ipynb` (same method as that notebook).
 The debunched shots are left out; each curve starts at injection. MD midpoints: the 50 % midpoint of each shot.
 
-The earlier `results/combine_and_plot.ipynb` (presentation plots: `plot_single`, intensity vs Q_x / Q_y through
-tune maps of `scripts/generate_tune_map.py`, losses in the tune diagram) and its figures are in the git history
-(commit 9318446).
+`results/Presentation.ipynb` (local only: needs the repo, `studies/intensity_scan2` and the tune maps), on `combined/`,
+into `Figures/presentation/`:
+- `plot_single(config, xi, ...)`: one configuration at one ξ against the MD mean ± 1σ, δ₅₀ of each side marked, centre
+  and acceptance written; `ref_curves=IS2_LINEAR[xi]`: the initial model (intensity_scan2, no errors) red dashed.
+- `plot_single_qx(..., plane_q="x"|"y")`: the same against Q_x or Q_y through tune maps δ → (Q_x, Q_y)
+  (`new_map="errors_only"`: map without orbit and rolls; `resonances=((m, n, p), ...)`).
+- `plot_losses_tune_diagram(config, xi)`: the losses in the tune diagram.
+
+Made for `20260526/q1__qr2` at ξ = 1.0 (36 / 50 jobs): δ₅₀ +6.82 / −3.75e-3 against MD +6.47 / −4.18e-3.
+Tune maps: `python scripts/generate_tune_map.py <date>/<config> <xi> [--no-config]` from
+`studies/orbit_intensity_scans/`, into `results/tune_maps/` (`.npz`, git-ignored: re-generate them).
 
 Particles alive at the end (`at_turn == 6000`) are not counted as lost; the intensity is normalised to the
 particles of the jobs combined so far. δ of the simulation: `df_to_delta(turn × |sweep_per_turn|)`.
