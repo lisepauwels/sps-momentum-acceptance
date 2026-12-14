@@ -5,6 +5,39 @@ magnet errors of the orbit model (`sps-xsuite-model/orbit-model`): each configur
 measured closed orbit of one MD (26 May, 19 Aug, 24 Aug 2026) with quad/sextupole shifts, and adds quad
 and/or sextupole rolls (quad rolls fitted on 19 August to the measured |C⁻| = 8.0 ± 0.32e-3).
 
+## Overview
+
+The configs was to try out what effect each component had:
+
+- Quad shift
+- Sextupole shift
+- Quad rolls (mainly higher coupling)
+- Sextupole rolls (should trigger the 2qx-qy)
+
+New meeting with Gianni suggested to put in the orbit corrector strengths as well, to make a more believable orbit, and that anyway it is the integer resonance that is important on the negative side. Still in progress to scan…
+
+```
+orbit_intensity_scans/  (EOS: /eos/user/l/lpauwels/Simulations/MomentumAcceptance/orbit_intensity_scans)
+├── data/                         line + orbit-model configs (copied from sps-xsuite-model/orbit-model)
+├── scripts/script.py             one HTCondor job: <date>/<config> <xi> <DPpos|DPneg>
+├── submit.sh, submission_scripts/, example.jobs.yaml    HTCondor submission
+├── studies/orbit_intensity_scan/config_scan/job_<i>/      raw job output: death_turns_*.json
+├── helpers/                      copy of repo helper_functions/intensity_helpers
+│                                 (midpoints_analysis, acceptance_centers, plot_helpers)
+└── results/
+    ├── combine.py                combination functions only (stdlib)
+    ├── Figures.ipynb             combine new jobs + make all figures
+    ├── md_20250616_intensity_vs_delta.json    MD 16 Jun 2025 chroma scan
+    ├── combined/                 one <case>.json.gz per config/xi/plane + combined_index.json
+    ├── midpoints.csv             delta_50 DPpos/DPneg, acceptance, centre per config and xi
+    └── Figures/
+        ├── intensity/            <date>_<config>.png   intensity vs delta, sim vs MD
+        ├── midpoints/            <date>_<config>.png   |delta_50| vs xi
+        ├── acceptance/           <date>_<config>.png   acceptance vs xi
+        ├── center/               <date>_<config>.png   centre vs xi
+        └── overview_midpoints_acceptance.png           all configs, MD bands
+```
+
 ## Files
 
 | | |
@@ -34,41 +67,27 @@ used (tracking around δ = 0). After re-running the orbit model, copy the new `c
 
 ## Results
 
-`results/combine_and_plot.ipynb` (run from `results/`, any env with numpy/pandas/matplotlib, e.g. `xcoll`):
+On EOS (`/eos/user/l/lpauwels/Simulations/MomentumAcceptance/orbit_intensity_scans`, the study folder the scan
+was submitted from), run from `results/` (SWAN):
 
-1. **Combine:** the `death_turns_*.json` of all `job_*` folders of the scan on EOS
-   (`~/mnt/eos/Simulations/MomentumAcceptance/orbit_intensity_scans/studies/orbit_intensity_scan/config_scan`)
-   into one `results/combined/death_turns_<...>_<plane>.json.gz` per case (`at_turn` of all jobs, jobs used,
-   `optics_matched`), with `combined_index.json` listing the jobs already combined. Incremental, so it can be
-   re-run while the scan is running. `UPDATE = False` skips it (EOS not needed) and plots what is combined.
-2. **MD:** `results/md_20250616_intensity_vs_delta.json`, the 16 June 2025 chroma scan (BCT intensity vs δ per
-   shot, ξ = 0.5 / 0.7 / 1.0, DPpos / DPneg), made on SWAN by `momentum_acceptance_retrieve.ipynb` next to
-   `eos-collimation/MDs/SPS_collimation_and_losses/momentum_acceptance.ipynb` (same method as that notebook).
-   The debunched shots are left out; each curve starts at injection. MD midpoints: the 50 % midpoint of each shot.
-3. **Plots**, with the MD on top, in `results/Figures/` (tracked as a backup):
-   - `<date>_<config>/intensity_vs_delta.png`: normalised intensity vs δ, simulation solid, MD dashed,
-     ξ = 0.5 / 0.7 / 1.0 in blue / green / red;
-   - `<date>_<config>/{midpoints,acceptance,centre}_vs_xi.png` (helpers of `helper_functions/intensity_helpers`);
-   - `midpoints.csv`: δ₅₀ DPpos / DPneg, acceptance and centre of every configuration and ξ;
-   - `overview_midpoints_acceptance.png`: δ₅₀ DPpos, |δ₅₀| DPneg and acceptance of all configurations,
-     grouped by date, with the MD mean ± std as bands.
-   - `<date>_<config>_xi_<xi>.png` (last cell, `plot_single(config, xi, sim_label=..., title=...)`): one
-     configuration at one ξ for presentations, simulation against the mean ± 1σ of the MD shots, δ₅₀ of
-     each side marked, centre and acceptance written. Made for `20260526/q1__qr2` at ξ = 1.0 (quad shifts
-     + medium quad rolls): δ₅₀ +6.82 / −3.75e-3 against MD +6.47 / −4.18e-3 (15–16 of 50 jobs).
-     With `ref_curves=IS2_LINEAR[xi]`: the initial model (intensity_scan2, no errors) red dashed on top
-     (`<date>_<config>_xi_<xi>_vs_initial.png`).
-   - `<date>_<config>_xi_<xi>_vs_initial_q{x,y}.png` (`plot_single_qx(..., plane_q="x"|"y")`): the same
-     curves against Q_x or Q_y instead of δ, through tune maps δ → (Q_x, Q_y): the new model and the MD with
-     the map of the configuration, the initial model with its own map (`sps-chromaticity-maps`).
-     `new_map="errors_only"`: the map without orbit and rolls (`..._qx_map_errors_only.png`);
-     `resonances=((m, n, p), ...)`: dashed lines where each model's tune path crosses m Q_x + n Q_y = p
-     (none by default).
-   - `<date>_<config>_xi_<xi>_tune_diagram.png` (`plot_losses_tune_diagram`): the new model's losses in the
-     tune diagram, the tune path (Q_x(δ), Q_y(δ)) of the δ scan coloured by the lost fraction.
+- `results/combine.py`: the combination functions only (standard library): `combine_all(jobs_dir, out_dir)` writes one
+  `combined/<case>.json.gz` per configuration, ξ and plane, and `combined/combined_index.json` (incremental).
+- `results/Figures.ipynb`: combines the new jobs (when `../studies/orbit_intensity_scan/config_scan` is there), then
+  saves per configuration `Figures/intensity/`, `Figures/midpoints/`, `Figures/acceptance/`, `Figures/center/` (`<date>_<config>.png`, not
+  shown) and `results/midpoints.csv`, and shows and saves the overview directly in `Figures/`
+  (`overview_midpoints_acceptance.png`). Helpers: the repo's `helper_functions/intensity_helpers`, or on EOS their
+  copy in `<study>/helpers/` (`midpoints_analysis`, `acceptance_centers`, `plot_helpers`; re-copy after changing them).
 
-   Tune maps: `scripts/generate_tune_map.py <date>/<config> <xi> [--no-config]` (run from
-   `studies/orbit_intensity_scans/`), into `results/tune_maps/` (`.npz`, git-ignored: re-generate them).
+The EOS `results/` (`combined/`, `Figures/`, `midpoints.csv`) then replaces the local one.
+
+MD: `results/md_20250616_intensity_vs_delta.json`, the 16 June 2025 chroma scan (BCT intensity vs δ per shot,
+ξ = 0.5 / 0.7 / 1.0, DPpos / DPneg), made on SWAN by `momentum_acceptance_retrieve.ipynb` next to
+`eos-collimation/MDs/SPS_collimation_and_losses/momentum_acceptance.ipynb` (same method as that notebook).
+The debunched shots are left out; each curve starts at injection. MD midpoints: the 50 % midpoint of each shot.
+
+The earlier `results/combine_and_plot.ipynb` (presentation plots: `plot_single`, intensity vs Q_x / Q_y through
+tune maps of `scripts/generate_tune_map.py`, losses in the tune diagram) and its figures are in the git history
+(commit 9318446).
 
 Particles alive at the end (`at_turn == 6000`) are not counted as lost; the intensity is normalised to the
 particles of the jobs combined so far. δ of the simulation: `df_to_delta(turn × |sweep_per_turn|)`.
