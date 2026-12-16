@@ -70,8 +70,8 @@ def ensure_tidp(line: xt.Line, tidp_name: str = "tidp.11434") -> None:
     if tidp_name in line.element_names:
         return
 
-    tidp_ap_tot = 147
-    block_mvt = 29
+    tidp_ap_tot = 147e-3  # m (147 mm)
+    block_mvt = 29e-3     # m (29 mm)
     tidp = xc.EverestCollimator(
         length=4.3,
         material=xc.materials.Carbon,
