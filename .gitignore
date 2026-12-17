@@ -36,3 +36,7 @@ studies/orbit_intensity_scans/results/combined/
 # Figures (png/pdf, Figures/ and plots/ folders) are tracked as a backup, except the test scans
 prototyping/tests/**/*.png
 prototyping/tests/**/*.pdf
+
+# Post-processing of the stopband estimates (combined death turns on EOS only)
+!studies/stopband_estimates/results/
+studies/stopband_estimates/results/combined/
