@@ -10,7 +10,7 @@ copied from `studies/stopband_estimates`.
   `none` is the same machine otherwise: May 2026 orbit, quad rolls, errors and sextupoles are all in.
 - **skewness:** |h2001| of the set (its 2Qx − Qy driving term) / median of the 50 sets. From 0.09 (`sr17`) to 2.68 (`sr41`).
 
-## What a job does (`scripts/script.py <config> <seed>`)
+## What a job does (`scripts/script.py <config> <seed> <num_particles>`)
 
 1. Builds the machine (`scripts/machine.py`): `data/lines/20260526_dpp_0.json` (orbit of 26 May 2026, quad rolls `qr3`), RF (only
    `actcse.31632`, 3 MV), May 2026 errors (mba/mbb, qf/qd), the sextupole rolls of the config. Matched with the rolls in, to the
@@ -19,11 +19,14 @@ copied from `studies/stopband_estimates`.
 3. RF sweep of 3000 Hz, 0.5 Hz/turn, but 4 times slower between δ = −1.0e-3 and −2.5e-3 (2Qx − Qy is crossed at about −1.77e-3):
    about 9200 turns, slow from turn 879 to 5177. `RFSweep` only knows one speed, so its frequency shift is replaced by a
    piecewise linear function of time.
-4. 200 particles (matched Gaussian, 2 µm, σz = 0.224 m; `<seed>` = random seed of the bunch), TIDP, scattering on.
-5. Writes `rf_sweep_<config>_seed<seed>.npz`: x, px, y, py, δ, alive of every particle and turn, the δ of the sweep, the optics.
+4. 50 particles (matched Gaussian, 2 µm, σz = 0.224 m; `<seed>` = random seed of the bunch), TIDP, scattering on.
+5. Writes `rf_sweep_<config>_seed<seed>.npz`: x, px, y, py, δ, alive of every particle and turn, the δ of the sweep, the optics,
+   and per particle where it was lost: `at_turn`, `at_element`, `s`, `state` (> 0 = survived the sweep).
 
-`jobs.yaml`: 51 configs × 10 seeds = 510 jobs, 2000 particles per config, 1 core per job. `$JOBID` is the seed: the same 10 seeds for
-every config, so that differences come from the rolls and not from other particles. Commented test entry (1 job) to submit first.
+`jobs.yaml`: 51 configs × 40 seeds = 2040 jobs of 50 particles, 2000 particles per config, 1 core per job. A job with 200 particles
+took about 4 h on HTCondor (10 particles: 11 min), so 50 should take about 1 h. `$JOBID` is the seed: the same 40 seeds for
+every config, so that differences come from the rolls and not from other particles. Commented test entry (1 job, 10 particles) to
+submit first.
 
 ## Running (lxplus, from this folder on EOS)
 

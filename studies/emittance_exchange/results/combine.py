@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-PER_PARTICLE = ['x', 'px', 'y', 'py', 'delta', 'alive']
+PER_PARTICLE = ['x', 'px', 'y', 'py', 'delta', 'alive', 'at_turn', 'at_element', 's', 'state']
 
 jobs_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / 'studies/emittance_exchange/rf_sweep'
 out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / 'combined'

@@ -8,13 +8,13 @@ import xcoll as xc
 from machine import build_line, f_rf, qx, qy, xi_x, xi_y
 
 
-# Arguments: <config> <seed>,  e.g.  sr41 0
+# Arguments: <config> <seed> <num_particles>,  e.g.  sr41 0 50
 # config: sextupole roll set of data/sext_rolls.json, or 'none' (no sextupole rolls); seed of the bunch: job number
 config = str(sys.argv[1])
 seed = int(sys.argv[2])
+num_particles = int(sys.argv[3])
 
 # Bunch
-num_particles = 200
 nemitt_x = 2e-6
 nemitt_y = 2e-6
 sigma_z = 0.224
@@ -94,11 +94,15 @@ print(f"Done tracking in {line.time_last_track:.1f}s.")
 
 # ---------------------------------------------------------------- Save: (particle, turn) arrays, 0 once lost
 monitor = line['monitor_sext']
+order = np.argsort(part.particle_id)            # same particle order as the monitor rows
+names = np.array(line.element_names)
 np.savez_compressed(
     f'rf_sweep_{config}_seed{seed}.npz',
     x=monitor.x.astype(np.float32), px=monitor.px.astype(np.float32),
     y=monitor.y.astype(np.float32), py=monitor.py.astype(np.float32),
     delta=monitor.delta.astype(np.float32), alive=monitor.state > 0,
+    # Loss per particle: turn, element and s where it was lost, and its state (> 0 = survived the sweep)
+    at_turn=part.at_turn[order], at_element=names[part.at_element[order]], s=part.s[order], state=part.state[order],
     config=config, skewness=skewness, delta_sweep=delta_sweep, sweep_hz_per_turn=hz_per_turn, slow_start=slow_start, slow_end=slow_end, slow_factor=slow_factor,
     qx=qx, qy=qy, xi_x=xi_x, xi_y=xi_y, seed=seed, beta_gamma=beta_gamma, monitor_at=monitor_at,
     opt_delta=opt_delta, opt_qx=opt_qx, opt_qy=opt_qy, opt_co=opt_co, opt_W=opt_W)

@@ -54,12 +54,14 @@ rf_sweep:
           - sr30      # 2.17
           - sr41      # 2.68
         - [$JOBID]      # seed of the bunch
-      num_jobs: 10      # 200 particles per job
+        - [50]          # particles per job
+      num_jobs: 40      # 40 x 50 = 2000 particles per config
 
-# Test first: comment out rf_sweep above and uncomment this one (1 job).
-# rf_sweep_test:
+# Test first: comment out rf_sweep above and uncomment this one (1 job, 10 particles).
+# rf_sweep_test10:
 #     - runfile: scripts/script.py
 #       args:
 #         - [sr41]
 #         - [$JOBID]
+#         - [10]
 #       num_jobs: 1
