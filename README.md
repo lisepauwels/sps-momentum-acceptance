@@ -29,6 +29,7 @@ sps-momentum-acceptance/
     orbit_intensity_scans/ RF-sweep scans of the orbit-model configurations (HTCondor), results/ notebook
     stopband_estimates/    tune sweeps towards Qx = 20, Qy = 20, 4Qx = 81, 3Qy = 61 on the orbit-model2 cases
                            (HTCondor), results/ notebook
+    emittance_exchange/    RF sweep across 2Qx − Qy with 50 sets of random sextupole rolls (HTCondor), one-particle spectra
     reference_orbits_intensity_scans/  2025 reference orbits: retrieval and orbit matching
     20250616_orbit_scan/   closed orbit of the 16 Jun 2025 chroma scan, matched in Xsuite, vs the 2026 dates
   prototyping/
@@ -36,6 +37,7 @@ sps-momentum-acceptance/
     coupling_tests/        octupole / quad-shift orbit-distortion studies (see below)
     integer_stopband/      tune sweep towards the integer with orbits, twiss scan, stopband width
                            (archive_sc/, space charge: local only, ignored)
+    emittance_exchange/    sextupole rolls and 2Qx − Qy: theory, ranking of the roll sets, first RF sweeps
     tests/                 exploratory scripts
   sps-chromaticity-maps/   canonical chromaticity map store (.npz) and plot outputs
   SweepTrajectoryMaps/     non-chromaticity sweep maps

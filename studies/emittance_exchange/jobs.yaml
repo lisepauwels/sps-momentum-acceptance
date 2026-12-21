@@ -1,0 +1,65 @@
+rf_sweep:
+    - runfile: scripts/script.py
+      args:
+        - # sextupole roll set (data/sext_rolls.json), from weak to strong skewness (number); none = no sextupole rolls
+          - none
+          - sr17      # 0.09
+          - sr40      # 0.22
+          - sr4       # 0.27
+          - sr11      # 0.32
+          - sr28      # 0.42
+          - sr32      # 0.43
+          - sr50      # 0.44
+          - sr44      # 0.49
+          - sr34      # 0.53
+          - sr37      # 0.54
+          - sr10      # 0.55
+          - sr35      # 0.57
+          - sr5       # 0.57
+          - sr7       # 0.72
+          - sr20      # 0.73
+          - sr26      # 0.74
+          - sr25      # 0.74
+          - sr9       # 0.80
+          - sr14      # 0.83
+          - sr39      # 0.85
+          - sr16      # 0.87
+          - sr24      # 0.91
+          - sr38      # 0.92
+          - sr31      # 0.95
+          - sr33      # 0.97
+          - sr27      # 1.03
+          - sr19      # 1.08
+          - sr22      # 1.09
+          - sr6       # 1.13
+          - sr18      # 1.14
+          - sr48      # 1.14
+          - sr3       # 1.21
+          - sr15      # 1.41
+          - sr1       # 1.50
+          - sr2       # 1.50
+          - sr13      # 1.52
+          - sr12      # 1.56
+          - sr8       # 1.61
+          - sr29      # 1.68
+          - sr43      # 1.73
+          - sr42      # 1.79
+          - sr46      # 1.81
+          - sr23      # 1.83
+          - sr45      # 1.87
+          - sr21      # 1.95
+          - sr36      # 2.05
+          - sr47      # 2.10
+          - sr49      # 2.10
+          - sr30      # 2.17
+          - sr41      # 2.68
+        - [$JOBID]      # seed of the bunch
+      num_jobs: 10      # 200 particles per job
+
+# Test first: comment out rf_sweep above and uncomment this one (1 job).
+# rf_sweep_test:
+#     - runfile: scripts/script.py
+#       args:
+#         - [sr41]
+#         - [$JOBID]
+#       num_jobs: 1
