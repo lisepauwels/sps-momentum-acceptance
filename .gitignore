@@ -40,3 +40,6 @@ prototyping/tests/**/*.pdf
 # Post-processing of the stopband estimates (combined death turns on EOS only)
 !studies/stopband_estimates/results/
 !studies/stopband_estimates/results/combined/*.json.gz
+
+# Space-charge archive of the integer stopband prototyping (local only)
+prototyping/integer_stopband/archive_sc/
