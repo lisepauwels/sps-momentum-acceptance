@@ -126,7 +126,7 @@ tidp_ap_tot = 147e-3  # m (147 mm)
 block_mvt = 29e-3     # m (29 mm)
 
 line.discard_tracker()
-tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreCarbon, jaw_L= tidp_ap_tot/2 + block_mvt, jaw_R = -tidp_ap_tot/2 + block_mvt)
+tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreComposite, jaw_L= tidp_ap_tot/2 + block_mvt, jaw_R = -tidp_ap_tot/2 + block_mvt)
 line.collimators.install(names=['tidp.11434'], elements=[tidp])
 
 line.build_tracker()
