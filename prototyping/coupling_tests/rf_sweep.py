@@ -152,7 +152,7 @@ def install_tidp(line: xt.Line) -> None:
     line.discard_tracker()
     tidp = xc.EverestCollimator(
         length=4.3,
-        material=xc.materials.CarbonFibreCarbon,
+        material=xc.materials.CarbonFibreComposite,
         jaw_L=tidp_ap_tot / 2 + block_mvt,
         jaw_R=-tidp_ap_tot / 2 + block_mvt,
     )

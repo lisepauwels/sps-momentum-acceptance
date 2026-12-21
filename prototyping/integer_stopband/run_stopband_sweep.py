@@ -146,7 +146,7 @@ def match_tune_chroma(line):
 
 def install_tidp(line):
     line.discard_tracker()
-    tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreCarbon,
+    tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreComposite,
                                 jaw_L=TIDP_AP_TOT / 2 + TIDP_BLOCK_MVT, jaw_R=-TIDP_AP_TOT / 2 + TIDP_BLOCK_MVT)
     line.xcoll.collimators.install(names=["tidp.11434"], elements=[tidp])
 
