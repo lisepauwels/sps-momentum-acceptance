@@ -41,3 +41,24 @@ M2=../../../sps-xsuite-model/orbit-model2
 for c in $(ls $M2/lines); do [ -f $M2/lines/$c/step3a_q1_qr2.json ] && cp $M2/lines/$c/step3a_q1_qr2.json data/lines/$c.json; done
 cp $M2/sps_inj_q20.json data/lines/none.json
 ```
+
+## Results (`results/`)
+
+```
+results/
+  combine.py        merges the death_turns_<case>_<sweep>.json of all job_* folders into combined/<case>_<sweep>.json.gz
+                    (settings, jobs used, at_turn / state / delta of all particles); incremental, standard library only
+  combined/         48 files (12 cases x 4 sweeps) + combined_index.json (jobs combined per case and sweep); tracked
+  Figures.ipynb     combines the new jobs (if the job folder is there), then plots into Figures/
+  Figures/          tracked
+```
+
+`Figures.ipynb` is run from `results/` on EOS, where `../studies/stopband_estimates/stopband_scan` holds the jobs.
+Without that folder it only plots from `combined/`, so it also runs locally. All 480 jobs are combined (10 per case
+and sweep).
+
+| figure | content |
+|---|---|
+| `overview.png` | one panel per sweep: cumulative lost fraction vs the tune knob, one line per case (`none` dashed) |
+| `overview_by_rms_x.png`, `overview_by_rms_y.png` | the same, cases sorted and coloured by the orbit rms at the BPMs in x / y (`optics_matched`) |
+| `<case>_<sweep>.png` (`plot_case`) | one case and sweep: cumulative lost fraction and lost fraction per knob bin (2e-3); in git: `20260819_static_instability_qx0.png` |
