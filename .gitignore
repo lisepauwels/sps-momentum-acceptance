@@ -39,3 +39,4 @@ prototyping/tests/**/*.pdf
 
 # Post-processing of the stopband estimates (combined death turns on EOS only)
 !studies/stopband_estimates/results/
+!studies/stopband_estimates/results/combined/*.json.gz
