@@ -146,8 +146,8 @@ def apply_octupole_setting(env: xt.Environment, setting_name: str) -> dict[str, 
 
 
 def install_tidp(line: xt.Line) -> None:
-    tidp_ap_tot = 147
-    block_mvt = 29
+    tidp_ap_tot = 147e-3  # m (147 mm)
+    block_mvt = 29e-3     # m (29 mm)
 
     line.discard_tracker()
     tidp = xc.EverestCollimator(
