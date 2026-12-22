@@ -1,9 +1,12 @@
 """
-Compare the configs, in Figures/: overview_intensity.png, overview_exchange.png, overview_tunes.png
+Compare the configs, in Figures/: overview_skewness.png, overview_intensity.png, overview_emittances.png, overview_ex_plus_2ey.png, overview_ex_plus_ey.png, overview_dJ.png, overview_tunes.png
 
     python overview.py        (after config_plots.py: reads combined/summary_<config>.npz)
 
-Colour (plasma) = skewness of the config: |h2001| of its sextupole rolls (drives 2Qx - Qy) / median of the 50 sets, 0 = no rolls.
+Colour = skewness of the config: |h2001| of its sextupole rolls (drives 2Qx - Qy) / median of the 50 sets, 0 = no rolls.
+overview_skewness.png gives the skewness of every config by name; the other plots only have the colour scale.
+εx / Jx: solid line and circles, εy / Jy: dashed line and squares.
+Emittance plots: red band from where the first particle is in the Qx stopband (combined/stopband_entry.npz, loss_tunes.py).
 """
 import sys
 from pathlib import Path
@@ -19,7 +22,17 @@ figures = combined.parent / 'Figures'
 
 runs = {f.stem.removeprefix('summary_'): dict(np.load(f)) for f in combined.glob('summary_*.npz')}
 runs = dict(sorted(runs.items(), key=lambda item: item[1]['skewness']))
-colours = plt.cm.ScalarMappable(plt.Normalize(0, 2.7), 'plasma')
+norm = plt.Normalize(0, 2.7)
+colours = plt.cm.ScalarMappable(norm, 'plasma')
+# δ of the sweep where the first alive particle is in the Qx stopband (loss_tunes.py), the same for all configs
+entry_file = combined / 'stopband_entry.npz'
+stopband_entry = min(np.load(entry_file).values()) if entry_file.exists() else None
+
+
+def mark_stopband(ax):
+    """Shade the part of the sweep from where particles are in the Qx stopband"""
+    if stopband_entry is not None:
+        ax.axvspan(stopband_entry, -6e-3, color='C3', alpha=0.08, zorder=0, label='Particles in Qx stopband')
 
 
 def finish(fig, axes, file):
@@ -31,40 +44,70 @@ def finish(fig, axes, file):
     fig.savefig(figures / file, dpi=200, bbox_inches='tight')
 
 
+# Skewness of every config, strongest first, in the colours of the other plots
+fig, ax = plt.subplots(figsize=(10, 4))
+ranking = sorted(runs, key=lambda name: runs[name]['skewness'], reverse=True)
+skewness = [float(runs[name]['skewness']) for name in ranking]
+ax.bar(range(len(ranking)), skewness, color=colours.to_rgba(skewness))
+ax.set_xticks(range(len(ranking)), ranking, rotation=90, fontsize=8)
+ax.set_xlabel('Config')
+ax.set_ylabel('Skewness |h2001| / median')
+fig.savefig(figures / 'overview_skewness.png', dpi=200, bbox_inches='tight')
+
+
 # Intensity
 fig, ax = plt.subplots(figsize=(9, 5.5))
 for name, run in runs.items():
-    ax.plot(run['delta'], run['alive'], color=colours.to_rgba(run['skewness']), label=name)
+    ax.plot(run['delta'], run['alive'], color=colours.to_rgba(run['skewness']))
 ax.set_ylabel('Surviving fraction')
-ax.legend()
 finish(fig, [ax], 'overview_intensity.png')
 
-# Exchange: emittances against delta, and rms change of the action per particle over the slow part (error: bootstrap)
-fig, axes = plt.subplots(1, 3, figsize=(20, 5.5))
+# Emittances against delta: εx solid, εy dashed, first loss dotted
+fig, ax = plt.subplots(figsize=(9, 5.5))
+for name, run in runs.items():
+    for i, ls in enumerate(['-', '--']):
+        ax.plot(run['delta_J'], run['J'][i], color=colours.to_rgba(run['skewness']), ls=ls)
+    ax.axvline(run['delta'][np.argmax(run['alive'] < 1)], color=colours.to_rgba(run['skewness']), ls=':')   # first loss
+ax.plot([], [], 'k-', label='εx')
+ax.plot([], [], 'k--', label='εy')
+ax.plot([], [], 'k:', label='First loss')
+mark_stopband(ax)
+ax.set_ylabel('Normalised emittance [µm]')
+ax.legend()
+finish(fig, [ax], 'overview_emittances.png')
+
+# Sums of the emittances: εx + 2εy (constant on 2Qx - Qy) and εx + εy (constant on coupling), first loss dotted
+for weight, label, file in [(2, 'εx + 2εy', 'overview_ex_plus_2ey.png'), (1, 'εx + εy', 'overview_ex_plus_ey.png')]:
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    for name, run in runs.items():
+        ax.plot(run['delta_J'], run['J'][0] + weight * run['J'][1], color=colours.to_rgba(run['skewness']))
+        ax.axvline(run['delta'][np.argmax(run['alive'] < 1)], color=colours.to_rgba(run['skewness']), ls=':')
+    ax.plot([], [], 'k:', label='First loss')
+    mark_stopband(ax)
+    ax.legend()
+    ax.set_ylabel(f'{label} normalised [µm]')
+    finish(fig, [ax], file)
+
+# Spread of the change of J per particle over the slow part (std over the particles, error: bootstrap)
+fig, ax = plt.subplots(figsize=(9, 5.5))
 rng = np.random.default_rng(0)
 for name, run in runs.items():
-    colour = colours.to_rgba(run['skewness'])
-    for i, q in enumerate('xy'):
-        axes[i].plot(run['delta_J'], run['J'][i], color=colour, label=name)
-        axes[i].set_ylabel(f'ε{q} normalised [µm]')
     n = run['dJ'].shape[1]
     for i, marker in enumerate('os'):
         error = np.std([run['dJ'][i, rng.integers(0, n, n)].std() for _ in range(500)])
-        axes[2].errorbar(run['skewness'], run['dJ'][i].std(), error, color=colour, marker=marker, ms=8, mec='k')
-axes[0].legend()
-axes[2].plot([], [], 'o', color='0.5', label='Jx')
-axes[2].plot([], [], 's', color='0.5', label='Jy')
-axes[2].set_xlabel('Skewness |h2001| / median')
-axes[2].set_ylabel('rms change of J per particle, slow part [µm]')
-axes[2].set_ylim(0)
-axes[2].legend()
-finish(fig, axes[:2], 'overview_exchange.png')
+        ax.errorbar(run['skewness'], run['dJ'][i].std(), error, color=colours.to_rgba(run['skewness']), marker=marker, ms=8, mec='k')
+ax.plot([], [], 'o', color='0.5', mec='k', label='Jx')
+ax.plot([], [], 's', color='0.5', mec='k', label='Jy')
+ax.set_xlabel('Skewness |h2001| / median')
+ax.set_ylabel('std of ΔJ per particle, slow part [µm]')
+ax.set_ylim(0)
+ax.legend()
+finish(fig, [], 'overview_dJ.png')
 
 # Tunes: coupling, the same ratio exists in the BBQ. The 2Qx - Qy lines: one_particle_plots.py
 fig, ax = plt.subplots(figsize=(9, 5.5))
 for name, run in runs.items():
-    ax.plot(run['delta_coupling'], run['coupling'], color=colours.to_rgba(run['skewness']), label=name)
+    ax.plot(run['delta_coupling'], run['coupling'], color=colours.to_rgba(run['skewness']))
 ax.set_ylabel('Qx line in V / Qx line in H')
 ax.set_ylim(0)
-ax.legend()
 finish(fig, [ax], 'overview_tunes.png')

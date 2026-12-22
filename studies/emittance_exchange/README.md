@@ -56,15 +56,19 @@ Run from `results/`, in this order:
 ```bash
 python combine.py               # all seeds of a config in combined/<config>.npz (not in git)
 python config_plots.py all      # or one config: python config_plots.py sr41
+python loss_tunes.py            # Qx at loss, bunch vs particle δ; writes combined/stopband_entry.npz (before overview.py)
 python overview.py              # compares the configs
 ```
 
 | in `results/Figures/` | content |
 |---|---|
 | `<config>/` | bunch spectrum, emittances, losses, normalised phase space (bunch and one particle), tune diagrams, waterfall |
-| `overview_intensity.png`, `overview_exchange.png`, `overview_tunes.png` | all configs, coloured by skewness (plasma) |
+| `overview_skewness.png` | skewness of every config by name, in the colours of the other overview plots |
+| `overview_intensity.png`, `overview_emittances.png`, `overview_ex_plus_2ey.png`, `overview_ex_plus_ey.png`, `overview_tunes.png` | all configs against δ of the sweep, coloured by skewness (plasma); emittance plots: first loss dotted, red band from where the first particle is in the Qx stopband |
+| `overview_dJ.png` | std of ΔJx, ΔJy per particle over the slow part, against skewness |
+| `loss_tunes.png` | lost fraction against Qx − 20 at loss (at δ of the particle and of the bunch, stopband sweep of the same orbit); fraction alive and inside the stopband (Qx − 20 < 0.04) |
 
-Only tested on local runs so far. `combined/` and `Figures/` are made by the scripts.
+`combined/` and `Figures/` are made by the scripts; `Figures/` is in git.
 
 ## One-particle test (local, no sweep)
 
