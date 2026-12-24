@@ -1,0 +1,83 @@
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/beam_elements/rf_multipole.py:97: FutureWarning: `pn` (in degrees) is deprecated and will be removed in a future version. Please use `phase_n` (in radians) instead. Note that if both `pn` and `phase_n` are set, the effect is the sum of the two with `pn` converted to radians.
+  self._warn_if_deprecated_phase_is_nonzero(pn, 'pn', 'phase_n')
+/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/beam_elements/cavity.py:131: FutureWarning: `lag` (in degrees) is deprecated and will be removed in a future version. Please use `phase` (in radians) instead. If you see this warning while loading a saved line from a previous version of Xsuite, please regenerate the line with the current version to use phase instead of lag. Note that if both `lag` and `phase` are set, the effect is the sum of the two, with `lag` converted to radians.  This deprecation is part of the interface cleanup in view of the 1.0 release.
+  self.lag = lag
+Loading line from dict:  29%|██▉       | 10481/36381 [00:00<00:00, 104777.62it/s]Loading line from dict:  58%|█████▊    | 20959/36381 [00:00<00:00, 62992.99it/s] Loading line from dict:  77%|███████▋  | 28171/36381 [00:00<00:00, 56678.14it/s]/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/beam_elements/solenoid.py:93: FutureWarning: The `Solenoid` element is deprecated. Use `VariableSolenoid` or `UniformSolenoid` instead. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  warn(
+Loading line from dict:  94%|█████████▍| 34296/36381 [00:00<00:00, 51230.67it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 57118.41it/s]
+Done loading line from dict.           
+/Users/lisepauwels/phd/code/sps-momentum-acceptance/studies/emittance_exchange/scripts/machine.py:20: FutureWarning: `Line.get_elements_of_type` is deprecated and will be removed in a future version. Use `tt = line.get_table()` and then `tt.rows.match(element_type='MyType')`. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  _, cavity_names = line.get_elements_of_type(xt.Cavity)
+/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xdeps/tasks.py:252: FutureWarning: `lag` (in degrees) is deprecated and will be removed in a future version. Please use `phase` (in radians) instead. If you see this warning while loading a saved line from a previous version of Xsuite, please regenerate the line with the current version to use phase instead of lag. Note that if both `lag` and `phase` are set, the effect is the sum of the two, with `lag` converted to radians.  This deprecation is part of the interface cleanup in view of the 1.0 release.
+  ref._set_value(value)
+                                             
+Matching: model call n. 1 penalty = 9.5137e-02              Optimize - start penalty: 0.09514                         
+Matching: model call n. 2 penalty = 9.5137e-02              Matching: model call n. 3 penalty = 9.4758e-02              Matching: model call n. 4 penalty = 9.4896e-02              Matching: model call n. 5 penalty = 9.6133e-02              Matching: model call n. 6 penalty = 9.6301e-02              Matching: model call n. 7 penalty = 9.5137e-02              Matching: model call n. 8 penalty = 1.8501e-03              Matching: model call n. 9 penalty = 1.8501e-03              Matching: model call n. 10 penalty = 1.9426e-03              Matching: model call n. 11 penalty = 1.9390e-03              Matching: model call n. 12 penalty = 1.4786e-03              Matching: model call n. 13 penalty = 3.5618e-03              Matching: model call n. 14 penalty = 1.8501e-03              Matching: model call n. 15 penalty = 3.7441e-07              
+Optimize - end penalty:  3.74413e-07                            
+sr41: qx 20.13300 qy 20.20400 dqx 18.72 dqy 4.65 |C-| 0.00780
+*** Maximum RMS bunch length 0.23610110400434312m.
+... distance to target bunch length: -2.2225e-01
+... distance to target bunch length: 5.5784e-03
+... distance to target bunch length: 5.2361e-03
+... distance to target bunch length: -6.3266e-03
+... distance to target bunch length: 1.9948e-03
+... distance to target bunch length: -3.8258e-04
+... distance to target bunch length: 5.3832e-05
+... distance to target bunch length: 1.2593e-06
+... distance to target bunch length: -1.0994e-10
+... distance to target bunch length: 1.2805e-07
+--> Bunch length: 0.22399999989005914
+--> Emittance: 0.2797436065208992
+*** Maximum RMS bunch length 0.23610110400434312m.
+... distance to target bunch length: -2.2225e-01
+... distance to target bunch length: 5.5784e-03
+... distance to target bunch length: 5.2361e-03
+... distance to target bunch length: -6.3266e-03
+... distance to target bunch length: 1.9948e-03
+... distance to target bunch length: -3.8258e-04
+... distance to target bunch length: 5.3832e-05
+... distance to target bunch length: 1.2593e-06
+... distance to target bunch length: -1.0994e-10
+... distance to target bunch length: 1.2805e-07
+--> Bunch length: 0.22399999989005914
+--> Emittance: 0.2797436065208992
+Creating spacecharge elements:   0%|          | 0/540 [00:00<?, ?it/s]Creating spacecharge elements: 100%|██████████| 540/540 [00:00<00:00, 16456.26it/s]
+Slicing line:   0%|          | 0/32538 [00:00<?, ?it/s]Slicing line:  10%|▉         | 3230/32538 [00:00<00:00, 32286.48it/s]Slicing line:  20%|█▉        | 6472/32538 [00:00<00:00, 32363.30it/s]Slicing line:  30%|██▉       | 9709/32538 [00:00<00:00, 32234.34it/s]Slicing line:  40%|███▉      | 13005/32538 [00:00<00:00, 32514.85it/s]Slicing line:  50%|████▉     | 16257/32538 [00:00<00:00, 32284.85it/s]Slicing line:  60%|██████    | 19591/32538 [00:00<00:00, 32640.38it/s]Slicing line:  71%|███████   | 23028/32538 [00:00<00:00, 33200.01it/s]Slicing line:  81%|████████  | 26426/32538 [00:00<00:00, 33447.31it/s]Slicing line:  92%|█████████▏| 29847/32538 [00:00<00:00, 33682.76it/s]Slicing line: 100%|██████████| 32538/32538 [00:00<00:00, 33129.46it/s]
+No optics at δ = -7.52e-03: the lenses keep the last δ with optics
+Lens optics at 35 δ from -8.27e-03 to 4.78e-04
+Slicing line:   0%|          | 0/34943 [00:00<?, ?it/s]Slicing line: 100%|██████████| 34943/34943 [00:00<00:00, 735566.20it/s]
+/Users/lisepauwels/phd/code/sps-momentum-acceptance/prototyping/emittance_exchange_sc/sc_sweep.py:198: FutureWarning: `Line.collimators` is deprecated and will be removed in a future version. Please use `Line.xcoll.collimators` instead. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  line.collimators.install(names=['tidp.11434'], elements=[tidp])
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+Slicing line:   0%|          | 0/34944 [00:00<?, ?it/s]Slicing line:  86%|████████▌ | 30044/34944 [00:00<00:00, 246494.04it/s]Slicing line: 100%|██████████| 34944/34944 [00:00<00:00, 270541.82it/s]
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+The line has collective elements.
+In the twiss computation collective elements are replaced by drifts
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+Enabled time-dependent variables in the line.
+quasi, 1000 particles, 9223 turns, 540 lenses, 12 threads
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+turn 100/9223: δ 8.93e-05, alive 1000/1000, 0.9 min
+turn 1100/9223: δ -1.08e-03, alive 1000/1000, 10.4 min
+turn 2100/9223: δ -1.43e-03, alive 1000/1000, 20.0 min
+turn 3100/9223: δ -1.77e-03, alive 1000/1000, 29.7 min
+turn 4100/9223: δ -2.12e-03, alive 1000/1000, 39.3 min
+turn 5100/9223: δ -2.47e-03, alive 1000/1000, 48.8 min
+turn 6100/9223: δ -3.79e-03, alive 843/1000, 58.3 min
+turn 7100/9223: δ -5.18e-03, alive 223/1000, 64.6 min
+turn 8100/9223: δ -6.58e-03, alive 2/1000, 67.8 min
+turn 9100/9223: δ -7.97e-03, alive 2/1000, 70.2 min
+Tracking: 70.5 min (458.4 ms/turn)
+Saved /Users/lisepauwels/phd/code/sps-momentum-acceptance/prototyping/emittance_exchange_sc/outputs/sc_quasi_run0_sr41_kick0.1every500_I8.35e+10_sr41_n1000_seed0.npz
