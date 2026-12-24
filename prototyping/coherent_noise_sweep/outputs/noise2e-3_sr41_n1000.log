@@ -1,0 +1,74 @@
+Loading line from dict:   0%|          | 0/36381 [00:00<?, ?it/s]/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/beam_elements/rf_multipole.py:97: FutureWarning: `pn` (in degrees) is deprecated and will be removed in a future version. Please use `phase_n` (in radians) instead. Note that if both `pn` and `phase_n` are set, the effect is the sum of the two with `pn` converted to radians.
+  self._warn_if_deprecated_phase_is_nonzero(pn, 'pn', 'phase_n')
+/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/beam_elements/cavity.py:131: FutureWarning: `lag` (in degrees) is deprecated and will be removed in a future version. Please use `phase` (in radians) instead. If you see this warning while loading a saved line from a previous version of Xsuite, please regenerate the line with the current version to use phase instead of lag. Note that if both `lag` and `phase` are set, the effect is the sum of the two, with `lag` converted to radians.  This deprecation is part of the interface cleanup in view of the 1.0 release.
+  self.lag = lag
+Loading line from dict:  29%|██▉       | 10478/36381 [00:00<00:00, 104703.46it/s]Loading line from dict:  58%|█████▊    | 20949/36381 [00:00<00:00, 63323.57it/s] Loading line from dict:  77%|███████▋  | 28178/36381 [00:00<00:00, 58018.13it/s]/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/beam_elements/solenoid.py:93: FutureWarning: The `Solenoid` element is deprecated. Use `VariableSolenoid` or `UniformSolenoid` instead. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  warn(
+Loading line from dict:  95%|█████████▍| 34421/36381 [00:00<00:00, 52053.48it/s]Loading line from dict: 100%|██████████| 36381/36381 [00:00<00:00, 57849.52it/s]
+Done loading line from dict.           
+/Users/lisepauwels/phd/code/sps-momentum-acceptance/studies/emittance_exchange/scripts/machine.py:20: FutureWarning: `Line.get_elements_of_type` is deprecated and will be removed in a future version. Use `tt = line.get_table()` and then `tt.rows.match(element_type='MyType')`. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  _, cavity_names = line.get_elements_of_type(xt.Cavity)
+/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xdeps/tasks.py:252: FutureWarning: `lag` (in degrees) is deprecated and will be removed in a future version. Please use `phase` (in radians) instead. If you see this warning while loading a saved line from a previous version of Xsuite, please regenerate the line with the current version to use phase instead of lag. Note that if both `lag` and `phase` are set, the effect is the sum of the two, with `lag` converted to radians.  This deprecation is part of the interface cleanup in view of the 1.0 release.
+  ref._set_value(value)
+                                             
+Matching: model call n. 1 penalty = 9.5137e-02              Optimize - start penalty: 0.09514                         
+Matching: model call n. 2 penalty = 9.5137e-02              Matching: model call n. 3 penalty = 9.4758e-02              Matching: model call n. 4 penalty = 9.4896e-02              Matching: model call n. 5 penalty = 9.6133e-02              Matching: model call n. 6 penalty = 9.6301e-02              Matching: model call n. 7 penalty = 9.5137e-02              Matching: model call n. 8 penalty = 1.8501e-03              Matching: model call n. 9 penalty = 1.8501e-03              Matching: model call n. 10 penalty = 1.9426e-03              Matching: model call n. 11 penalty = 1.9390e-03              Matching: model call n. 12 penalty = 1.4786e-03              Matching: model call n. 13 penalty = 3.5618e-03              Matching: model call n. 14 penalty = 1.8501e-03              Matching: model call n. 15 penalty = 3.7441e-07              
+Optimize - end penalty:  3.74413e-07                            
+sr41: qx 20.13300 qy 20.20400 dqx 18.72 dqy 4.65 |C-| 0.00780
+*** Maximum RMS bunch length 0.23610110400434312m.
+... distance to target bunch length: -2.2225e-01
+... distance to target bunch length: 5.5784e-03
+... distance to target bunch length: 5.2361e-03
+... distance to target bunch length: -6.3266e-03
+... distance to target bunch length: 1.9948e-03
+... distance to target bunch length: -3.8258e-04
+... distance to target bunch length: 5.3832e-05
+... distance to target bunch length: 1.2593e-06
+... distance to target bunch length: -1.0994e-10
+... distance to target bunch length: 1.2805e-07
+--> Bunch length: 0.22399999989005914
+--> Emittance: 0.2797436065208992
+/Users/lisepauwels/miniforge3/envs/xcoll/lib/python3.13/site-packages/xtrack/table.py:318: FutureWarning: `T_rev0` is deprecated, use `t_rev0` instead. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  warn(depr_fields[name], FutureWarning)
+Slicing line:   0%|          | 0/32538 [00:00<?, ?it/s]Slicing line: 100%|██████████| 32538/32538 [00:00<00:00, 750052.29it/s]
+Slicing line:   0%|          | 0/32539 [00:00<?, ?it/s]Slicing line: 100%|██████████| 32539/32539 [00:00<00:00, 757780.04it/s]
+Slicing line:   0%|          | 0/32540 [00:00<?, ?it/s]Slicing line: 100%|██████████| 32540/32540 [00:00<00:00, 754669.05it/s]
+/Users/lisepauwels/phd/code/sps-momentum-acceptance/prototyping/coherent_noise_sweep/noise_sweep.py:103: FutureWarning: `Line.collimators` is deprecated and will be removed in a future version. Please use `Line.xcoll.collimators` instead. This deprecation is part of the interface cleanup in view of the 1.0 release.
+  line.collimators.install(names=['tidp.11434'], elements=[tidp])
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+Slicing line:   0%|          | 0/32541 [00:00<?, ?it/s]Slicing line: 100%|██████████| 32541/32541 [00:00<00:00, 715081.27it/s]
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+Compiling ContextCpu kernels...
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+ld: warning: duplicate -rpath '/Users/lisepauwels/miniforge3/envs/xcoll/lib' ignored
+Done compiling ContextCpu kernels.
+Enabled time-dependent variables in the line.
+noise 0.002 (theta_x 9.52e-08, theta_y 5.35e-08 rad), 1000 particles, 9223 turns, 12 threads
+turn 500/9223: δ -4.69e-04, alive 1000/1000, 2.6 min
+turn 1000/9223: δ -1.04e-03, alive 1000/1000, 5.5 min
+turn 1500/9223: δ -1.22e-03, alive 1000/1000, 8.5 min
+turn 2000/9223: δ -1.39e-03, alive 1000/1000, 11.5 min
+turn 2500/9223: δ -1.57e-03, alive 1000/1000, 14.6 min
+turn 3000/9223: δ -1.74e-03, alive 1000/1000, 17.7 min
+turn 3500/9223: δ -1.91e-03, alive 1000/1000, 20.8 min
+turn 4000/9223: δ -2.09e-03, alive 1000/1000, 23.9 min
+turn 4500/9223: δ -2.26e-03, alive 1000/1000, 26.8 min
+turn 5000/9223: δ -2.44e-03, alive 1000/1000, 29.8 min
+turn 5500/9223: δ -2.95e-03, alive 1000/1000, 32.8 min
+turn 6000/9223: δ -3.65e-03, alive 944/1000, 35.8 min
+turn 6500/9223: δ -4.35e-03, alive 697/1000, 38.4 min
+turn 7000/9223: δ -5.04e-03, alive 336/1000, 40.2 min
+turn 7500/9223: δ -5.74e-03, alive 73/1000, 40.9 min
+turn 8000/9223: δ -6.44e-03, alive 2/1000, 41.1 min
+Tracking: 41.1 min (308.2 ms/turn)
+Saved /Users/lisepauwels/phd/code/sps-momentum-acceptance/prototyping/coherent_noise_sweep/outputs/noise0.002_sr41_n1000_seed0.npz
