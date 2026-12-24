@@ -1,0 +1,6 @@
+data/lines/
+spool/
+/coupling_sweep
+/studies/
+!results/
+results/combined/

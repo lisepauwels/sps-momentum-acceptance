@@ -1,0 +1,30 @@
+# One case per quad roll set on the 16 June 2025 orbit: |C-| 0.006 (qr1), 0.018 (c0.02_qr1), 0.028 (c0.03_qr1) on that
+# orbit (0.008, 0.02, 0.03 on 19 Aug 2026). Sextupole rolls sr41. Full 3370 Hz (-32 mm) at 0.03125 Hz/turn (MD speed): 107 840 turns.
+# Output: studies/coupling_sweep/<case>/job_<i>/
+# Arguments: quad roll set, sextupole roll set (data/sext_rolls.json), seed of the bunch, particles per job
+# cminus_qr1:
+#     - runfile: scripts/script.py
+#       args: [[qr1], [sr41], [$JOBID], [50]]
+#       num_jobs: 1000     # 1000 x 50 = 50 000 particles
+# cminus_c0.02:
+#     - runfile: scripts/script.py
+#       args: [[c0.02_qr1], [sr41], [$JOBID], [50]]
+#       num_jobs: 1000
+# cminus_c0.03:
+#     - runfile: scripts/script.py
+#       args: [[c0.03_qr1], [sr41], [$JOBID], [50]]
+#       num_jobs: 1000
+
+# Test first: comment out the three cases above and uncomment these (1 job per coupling, 50 particles)
+test_qr1:
+    - runfile: scripts/script.py
+      args: [[qr1], [sr41], [$JOBID], [50]]
+      num_jobs: 1
+test_c0.02:
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr41], [$JOBID], [50]]
+      num_jobs: 1
+test_c0.03:
+    - runfile: scripts/script.py
+      args: [[c0.03_qr1], [sr41], [$JOBID], [50]]
+      num_jobs: 1
