@@ -1,0 +1,21 @@
+# One case per speed of the sweep from delta = -1e-3 to the end of the 3000 Hz (0.5 Hz/turn before), in Hz/turn.
+# MD of 16 June 2025: about 0.031 Hz/turn. Output: studies/slow_sweep/<case>/job_<i>/
+# Arguments: sextupole roll set (data/sext_rolls.json), seed of the bunch, particles per job, slow speed
+slow0.125:
+    - runfile: scripts/script.py
+      args: [[sr41], [$JOBID], [50], [0.125]]
+      num_jobs: 200     # 200 x 50 = 10 000 particles
+slow0.0625:
+    - runfile: scripts/script.py
+      args: [[sr41], [$JOBID], [50], [0.0625]]
+      num_jobs: 200
+slow0.03125:
+    - runfile: scripts/script.py
+      args: [[sr41], [$JOBID], [50], [0.03125]]
+      num_jobs: 200
+
+# Test first: comment out the three cases above and uncomment this one (1 job, 50 particles, MD speed: the longest)
+# test_slow0.03125:
+#     - runfile: scripts/script.py
+#       args: [[sr41], [$JOBID], [50], [0.03125]]
+#       num_jobs: 1
