@@ -75,7 +75,7 @@ tidp_ap_tot = 147e-3
 block_mvt = 29e-3
 tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreComposite,
                             jaw_L=tidp_ap_tot/2 + block_mvt, jaw_R=-tidp_ap_tot/2 + block_mvt)
-line.collimators.install(names=['tidp.11434'], elements=[tidp])
+line.xcoll.collimators.install(names=['tidp.11434'], elements=[tidp])
 line.build_tracker(_context=xo.ContextCpu(omp_num_threads=num_threads) if num_threads > 1 else xo.ContextCpu())
 
 
@@ -90,9 +90,9 @@ xc.RFSweep(line).prepare(sweep_per_turn=hz_per_turn)
 env.functions['sweep_hz'] = xt.FunctionPieceWiseLinear(x=turns * tw.t_rev0, y=hz)
 env['rf_sweep_df'] = f'sweep_hz(t_turn_s + {tw.t_rev0})'
 
-line.scattering.enable()
+line.xcoll.scattering.enable()
 line.track(particles=part, num_turns=num_turns, time=True, with_progress=num_turns // 20)
-line.scattering.disable()
+line.xcoll.scattering.disable()
 print(f"Done tracking in {line.time_last_track:.1f}s.")
 
 

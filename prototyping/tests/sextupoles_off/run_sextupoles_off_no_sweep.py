@@ -194,7 +194,7 @@ def main() -> None:
         error_variant_name=args.error_variant,
     )
     observation_dispersion = get_line_start_dispersion(line)
-    line.collimators.assign_optics(nemitt_x=args.nemitt_x, nemitt_y=args.nemitt_y)
+    line.xcoll.collimators.assign_optics(nemitt_x=args.nemitt_x, nemitt_y=args.nemitt_y)
     particles = xp.generate_matched_gaussian_bunch(
         nemitt_x=args.nemitt_x,
         nemitt_y=args.nemitt_y,
@@ -222,7 +222,7 @@ def main() -> None:
     )
     track_start = time.time()
     if hasattr(line, "scattering"):
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
     for turn in range(1, args.num_turns + 1):
         line.track(particles=particles, num_turns=1)
         summary_rows.append(collect_turn_row(particles, turn=turn, sweep_per_turn_hz=0.0))
@@ -236,7 +236,7 @@ def main() -> None:
                 f"{turn}/{args.num_turns} turns in {elapsed:.1f}s"
             )
     if hasattr(line, "scattering"):
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
     print(
         "[sextupoles_off_no_sweep] Tracking finished in "
         f"{time.time() - track_start:.1f}s"

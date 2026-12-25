@@ -906,7 +906,7 @@ def main() -> None:
     )
     start_time = time.time()
     if hasattr(line, "scattering"):
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
 
     for turn in range(args.num_turns + 1):
         line.vars["kqf0"] = float(schedule_interpolators["kqf0"](turn))
@@ -936,7 +936,7 @@ def main() -> None:
             )
 
     if hasattr(line, "scattering"):
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
     print(f"[manual_tune_sweep] Tracking finished in {time.time() - start_time:.1f}s")
 
     summary_frame = pd.DataFrame(summary_rows)

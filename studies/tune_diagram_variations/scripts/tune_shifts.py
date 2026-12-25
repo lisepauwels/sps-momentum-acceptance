@@ -54,7 +54,7 @@ block_mvt = 29e-3     # m (29 mm)
 
 line.discard_tracker()
 tidp = xc.EverestCollimator(length=4.3, material=xc.materials.Carbon, jaw_L= tidp_ap_tot/2 + block_mvt, jaw_R = -tidp_ap_tot/2 + block_mvt)
-line.collimators.install(names=['tidp.11434'], elements=[tidp])
+line.xcoll.collimators.install(names=['tidp.11434'], elements=[tidp])
 
 line.build_tracker()
 
@@ -69,9 +69,9 @@ rf_sweep.prepare(sweep_per_turn=sweep_per_turn)
 rf_sweep.info()
 
 # Track during RF sweep:
-line.scattering.enable()
+line.xcoll.scattering.enable()
 line.track(particles=part, num_turns=num_turns, time=True, with_progress=5)
-line.scattering.disable()
+line.xcoll.scattering.disable()
 print(f"Done sweeping RF in {line.time_last_track:.1f}s.")
 
 # Save results

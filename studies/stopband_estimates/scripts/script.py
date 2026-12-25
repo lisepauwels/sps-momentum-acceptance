@@ -101,7 +101,7 @@ block_mvt = 29e-3
 line.discard_tracker()
 tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreComposite,
                             jaw_L=tidp_ap_tot/2 + block_mvt, jaw_R=-tidp_ap_tot/2 + block_mvt)
-line.collimators.install(names=['tidp.11434'], elements=[tidp])
+line.xcoll.collimators.install(names=['tidp.11434'], elements=[tidp])
 line.build_tracker()
 
 # Particles
@@ -114,9 +114,9 @@ env[knob] = q_start + dq_per_turn * env.ref['t_turn_s'] / t_rev
 line.enable_time_dependent_vars = True
 
 # Track
-line.scattering.enable()
+line.xcoll.scattering.enable()
 line.track(particles=part, num_turns=num_turns, time=True, with_progress=num_turns // 10)
-line.scattering.disable()
+line.xcoll.scattering.disable()
 print(f"Done tracking in {line.time_last_track:.1f}s.")
 
 # Save results (a loss in turn n: at_turn = n, knob = q_start + dq_per_turn * n; state <= 0: lost)

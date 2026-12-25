@@ -80,7 +80,7 @@ def ensure_tidp(line: xt.Line, tidp_name: str = "tidp.11434") -> None:
     )
 
     line.discard_tracker()
-    line.collimators.install(names=[tidp_name], elements=[tidp])
+    line.xcoll.collimators.install(names=[tidp_name], elements=[tidp])
 
 
 def configure_line(
@@ -1411,7 +1411,7 @@ def main() -> None:
         snapshot_records.append((0, arrays0))
 
     if hasattr(line, "scattering"):
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
 
     print("[rf_sweep_speed_scan] Starting one-turn tracking loop")
     loss_snapshot_turns: set[int] = set()
@@ -1443,7 +1443,7 @@ def main() -> None:
             break
 
     if hasattr(line, "scattering"):
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
     print("[rf_sweep_speed_scan] Tracking finished, writing summaries and plots")
 
     summary_frame = pd.DataFrame(summary_rows)

@@ -1067,7 +1067,7 @@ def run_case(
             f"Dy={observation_dispersion['dy']}, Dpy={observation_dispersion['dpy']}"
         )
 
-    line.collimators.assign_optics(nemitt_x=args.nemitt_x, nemitt_y=args.nemitt_y)
+    line.xcoll.collimators.assign_optics(nemitt_x=args.nemitt_x, nemitt_y=args.nemitt_y)
     particles = xp.generate_matched_gaussian_bunch(
         nemitt_x=args.nemitt_x,
         nemitt_y=args.nemitt_y,
@@ -1080,9 +1080,9 @@ def run_case(
     rf_sweep.prepare(sweep_per_turn=sweep_per_turn_hz)
 
     if args.loss_only:
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
         line.track(particles=particles, num_turns=args.num_turns, time=True, with_progress=5)
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
         save_loss_only_outputs(
             case_dir=case_dir,
             particles=particles,
@@ -1095,9 +1095,9 @@ def run_case(
         return case_dir
 
     if monitor_name is not None:
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
         line.track(particles=particles, num_turns=args.num_turns, time=True, with_progress=5)
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
 
         summary_frame, monitor_frame = monitor_to_frames(
             line[monitor_name],
@@ -1107,11 +1107,11 @@ def run_case(
     else:
         summary_rows: list[dict[str, float | int]] = []
         summary_rows.append(collect_turn_row(particles, turn=0, sweep_per_turn_hz=sweep_per_turn_hz))
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
         for turn in range(1, args.num_turns + 1):
             line.track(particles=particles, num_turns=1)
             summary_rows.append(collect_turn_row(particles, turn=turn, sweep_per_turn_hz=sweep_per_turn_hz))
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
         summary_frame = pd.DataFrame(summary_rows)
         monitor_frame = None
     save_monitor_outputs(

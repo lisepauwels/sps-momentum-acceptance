@@ -70,9 +70,9 @@ def optics_vs_delta(line, location, deltas):
 def track(idx):
     p = bunch.filter(np.isin(bunch.particle_id, idx))
     monitor = line["monitor_sext"]
-    line.scattering.enable()
+    line.xcoll.scattering.enable()
     line.track(particles=p, num_turns=args.turns)
-    line.scattering.disable()
+    line.xcoll.scattering.disable()
     row = np.asarray(idx)     # the monitor stores particle_id = i in row i
     data = {k: np.asarray(getattr(monitor, k))[row].astype(np.float32) for k in COORDS}
     return idx, data, (np.asarray(monitor.state)[row] > 0)
@@ -114,7 +114,7 @@ if __name__ == "__main__":
     tidp_ap_tot, block_mvt = 147e-3, 29e-3
     tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreComposite,
                                 jaw_L=tidp_ap_tot/2 + block_mvt, jaw_R=-tidp_ap_tot/2 + block_mvt)
-    line.collimators.install(names=["tidp.11434"], elements=[tidp])
+    line.xcoll.collimators.install(names=["tidp.11434"], elements=[tidp])
     line.build_tracker()
     bunch = xp.generate_matched_gaussian_bunch(nemitt_x=2e-6, nemitt_y=2e-6, sigma_z=0.224,
                                                num_particles=args.particles, line=line)

@@ -246,7 +246,7 @@ def run_plane(
     rf_sweep.prepare(sweep_per_turn=sweep_per_turn)
 
     if hasattr(line, "scattering"):
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
     line.track(
         particles=particles,
         num_turns=args.num_turns,
@@ -255,7 +255,7 @@ def run_plane(
         time=True,
     )
     if hasattr(line, "scattering"):
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
 
     monitor_arrays = monitor_to_arrays(line.record_last_track)
     final_arrays = particles_to_arrays(particles)

@@ -91,7 +91,7 @@ tidp_ap_tot = 147e-3
 block_mvt = 29e-3
 tidp = xc.EverestCollimator(length=4.3, material=xc.materials.CarbonFibreComposite,
                             jaw_L=tidp_ap_tot/2 + block_mvt, jaw_R=-tidp_ap_tot/2 + block_mvt)
-line.collimators.install(names=['tidp.11434'], elements=[tidp])
+line.xcoll.collimators.install(names=['tidp.11434'], elements=[tidp])
 line.build_tracker(_context=xo.ContextCpu(omp_num_threads=num_threads) if num_threads > 1 else xo.ContextCpu())
 
 
@@ -115,7 +115,7 @@ alive_block = np.zeros((num_particles, num_blocks), dtype=np.int16)
 tbt = {c: np.zeros((num_tbt, num_turns), dtype=np.float32) for c in coords}
 tbt_alive = np.zeros((num_tbt, num_turns), dtype=bool)
 
-line.scattering.enable()
+line.xcoll.scattering.enable()
 t_start = time.time()
 for b in range(num_blocks):
     t0 = b * block
@@ -153,7 +153,7 @@ for b in range(num_blocks):
         print(f"block {b}/{num_blocks}: {n_alive[t0 + block - 1]} alive, {time.time() - t_start:.0f} s", flush=True)
     if not part.state.max() > 0 and n_alive[t0] > 0:
         print(f"All particles lost in block {b} (turn {t0}-{t0 + block}): continuing to the end of the sweep")
-line.scattering.disable()
+line.xcoll.scattering.disable()
 print(f"Done tracking in {time.time() - t_start:.0f} s.")
 
 

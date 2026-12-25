@@ -58,7 +58,7 @@ def run(name, args):
     for turn in range(args.num_turns):
         # twiss at the knob of this turn
         line.enable_time_dependent_vars = False
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
         env["t_turn_s"] = turn * t_rev
         try:
             tw = line.twiss(method="6d")
@@ -72,12 +72,12 @@ def run(name, args):
             break
         # one turn of tracking
         line.enable_time_dependent_vars = True
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
         line.track(particles=part, num_turns=1)
         if turn % 100 == 0:
             print(f"[{name}] turn {turn}: knob {rec['knob'][-1]:.4f} qx {rec['qx'][-1]:.4f} "
                   f"alive {alive}/{n0} ({(time.time() - t_start) / 60:.1f} min)", flush=True)
-    line.scattering.disable()
+    line.xcoll.scattering.disable()
 
     state = np.asarray(part.state)
     keep = state != -999999

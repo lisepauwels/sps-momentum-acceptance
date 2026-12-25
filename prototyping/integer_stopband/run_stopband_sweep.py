@@ -269,9 +269,9 @@ def run(name, args):
     line.build_tracker(_context=xo.ContextCpu(omp_num_threads=args.threads))
     sc_history = None
     if not sc:
-        line.scattering.enable()
+        line.xcoll.scattering.enable()
         line.track(particles=part, num_turns=args.num_turns, with_progress=args.num_turns // 10)
-        line.scattering.disable()
+        line.xcoll.scattering.disable()
     elif not args.sc_update:
         line.track(particles=part, num_turns=args.num_turns, with_progress=args.num_turns // 10)
     else:                                   # chunks; lens intensity scaled to the surviving fraction

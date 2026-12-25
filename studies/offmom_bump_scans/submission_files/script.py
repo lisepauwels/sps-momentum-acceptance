@@ -65,15 +65,15 @@ class SweepLosses:
     def track(self):
         tw = self.line.twiss()
         tt = self.line.get_table()
-        self.line.collimators.assign_optics(nemitt_x=self.nemitt_x, nemitt_y=self.nemitt_y)
+        self.line.xcoll.collimators.assign_optics(nemitt_x=self.nemitt_x, nemitt_y=self.nemitt_y)
         self.part = self.make_particles()
 
         rf_sweep = xc.RFSweep(self.line)
         rf_sweep.prepare(sweep_per_turn=self.sweep/self.num_turns)
         rf_sweep.info()
-        self.line.scattering.enable()
+        self.line.xcoll.scattering.enable()
         self.line.track(particles=self.part, num_turns=self.num_turns, time=True, with_progress=5)
-        self.line.scattering.disable()
+        self.line.xcoll.scattering.disable()
         print(f"Done sweeping RF in {self.line.time_last_track:.1f}s.")
 
 

@@ -54,9 +54,9 @@ part = xp.generate_matched_gaussian_bunch(nemitt_x=nemitt_x,
 #Tracking
 line.discard_tracker()
 line.build_tracker(_context=xo.ContextCpu(omp_num_threads='auto'))
-line.scattering.enable()
+line.xcoll.scattering.enable()
 line.track(particles=part, num_turns=num_turns, time=True, with_progress=5)
-line.scattering.disable()
+line.xcoll.scattering.disable()
 
 savings = {}
 

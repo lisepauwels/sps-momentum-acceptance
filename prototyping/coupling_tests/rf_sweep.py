@@ -156,7 +156,7 @@ def install_tidp(line: xt.Line) -> None:
         jaw_L=tidp_ap_tot / 2 + block_mvt,
         jaw_R=-tidp_ap_tot / 2 + block_mvt,
     )
-    line.collimators.install(names=["tidp.11434"], elements=[tidp])
+    line.xcoll.collimators.install(names=["tidp.11434"], elements=[tidp])
     line.build_tracker()
 
 
@@ -222,9 +222,9 @@ def main() -> None:
     rf_sweep.prepare(sweep_per_turn=sweep_per_turn)
     rf_sweep.info()
 
-    line.scattering.enable()
+    line.xcoll.scattering.enable()
     line.track(particles=part, num_turns=args.num_turns, time=True, with_progress=5)
-    line.scattering.disable()
+    line.xcoll.scattering.disable()
     print(f"Done sweeping RF in {line.time_last_track:.1f}s.")
 
     death_turns = {
