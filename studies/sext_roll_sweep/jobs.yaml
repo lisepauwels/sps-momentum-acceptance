@@ -1,0 +1,206 @@
+# One case per sextupole roll set of emittance_exchange (data/sext_rolls.json; none = no sextupole rolls), from weak to
+# strong skewness (|h2001| / median of the 50 sets). Machine as coupling_sweep: 16 June 2025 orbit, BBQ-fitted tunes and
+# chromaticities, quad rolls c0.02_qr1 (|C-| 0.018 on this orbit). Full 3370 Hz (-32 mm) at 0.03125 Hz/turn (MD speed).
+# sr41 is left out: it is coupling_sweep/cminus_c0.02 (same line, same seeds; its jobs 0-99 are these 5000 particles).
+# Output: studies/sext_roll_sweep/<case>/job_<i>/
+# Arguments: quad roll set, sextupole roll set, seed of the bunch, particles per job
+none:
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [none], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr17:      # skewness 0.09
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr17], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr40:      # skewness 0.22
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr40], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr4:      # skewness 0.27
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr4], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr11:      # skewness 0.32
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr11], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr28:      # skewness 0.42
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr28], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr32:      # skewness 0.43
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr32], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr50:      # skewness 0.44
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr50], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr44:      # skewness 0.49
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr44], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr34:      # skewness 0.53
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr34], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr37:      # skewness 0.54
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr37], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr10:      # skewness 0.55
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr10], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr35:      # skewness 0.57
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr35], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr5:      # skewness 0.57
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr5], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr7:      # skewness 0.72
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr7], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr20:      # skewness 0.73
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr20], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr26:      # skewness 0.74
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr26], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr25:      # skewness 0.74
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr25], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr9:      # skewness 0.80
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr9], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr14:      # skewness 0.83
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr14], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr39:      # skewness 0.85
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr39], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr16:      # skewness 0.87
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr16], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr24:      # skewness 0.91
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr24], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr38:      # skewness 0.92
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr38], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr31:      # skewness 0.95
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr31], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr33:      # skewness 0.97
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr33], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr27:      # skewness 1.03
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr27], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr19:      # skewness 1.08
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr19], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr22:      # skewness 1.09
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr22], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr6:      # skewness 1.13
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr6], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr18:      # skewness 1.14
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr18], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr48:      # skewness 1.14
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr48], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr3:      # skewness 1.21
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr3], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr15:      # skewness 1.41
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr15], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr1:      # skewness 1.50
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr1], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr2:      # skewness 1.50
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr2], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr13:      # skewness 1.52
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr13], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr12:      # skewness 1.56
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr12], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr8:      # skewness 1.61
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr8], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr29:      # skewness 1.68
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr29], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr43:      # skewness 1.73
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr43], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr42:      # skewness 1.79
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr42], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr46:      # skewness 1.81
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr46], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr23:      # skewness 1.83
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr23], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr45:      # skewness 1.87
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr45], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr21:      # skewness 1.95
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr21], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr36:      # skewness 2.05
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr36], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr47:      # skewness 2.10
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr47], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr49:      # skewness 2.10
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr49], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
+sr30:      # skewness 2.17
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr30], [$JOBID], [50]]
+      num_jobs: 100     # 100 x 50 = 5000 particles
