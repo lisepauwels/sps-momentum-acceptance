@@ -33,3 +33,28 @@ first: `test_qr1`, `test_c0.02`, `test_c0.03` (1 job each). Single core, testmat
 | `opt_*`, `delta_sweep`, `cminus`, ... | | optics vs delta at the monitor, sweep, settings |
 
 The normalisation is the one of `studies/emittance_exchange/results/common.py`.
+
+Test (24–25 Dec 2026, cluster 21437521): 10.2–10.4 h per job (1 core), 0.8 GB memory, 10.2–10.6 MB per output; all
+particles lost by turn 78 800. Full run: 3000 jobs, about 31 000 core-hours, about 10.5 GB per case on EOS.
+
+## Post-processing
+
+Combine on lxplus (EOS directly; through the mount it is slow), from `coupling_sweep/results` on EOS:
+
+    python combine.py ../studies/coupling_sweep combined
+
+Per case `combined/<case>.npz` (sums per turn, J per block, losses; ~0.3 GB) and `combined/<case>_tbt.npz` (the 5
+particles per job turn by turn; ~6.5 GB). About 15 min per case. Figures on the Mac (plots.py needs
+`phd/data/bpms/bbq_framework`), with the repo's script and the EOS paths, then copy `combined/` and `Figures/` here:
+
+    E=~/mnt/eos/Simulations/MomentumAcceptance/coupling_sweep/results
+    python results/plots.py $E/combined $E/Figures --cases cminus_qr1 cminus_c0.02 cminus_c0.03
+    python results/plots.py $E/combined $E/Figures --cases test_qr1 test_c0.02 test_c0.03 --compare-name compare_tests
+
+Figures per case: losses, emittances (mean J per block, the particles alive when 70 % is left), waterfall of the
+pickup-like signal, BBQ comparison (bbq and waterfall style; one colour scale for all simulated panels, one for the
+BBQ); `compare/compare.png`: the cases together, with the amplitude of the Qx line in H and V and the BBQ points. The
+`_tbt` files are not plotted yet.
+
+Full run (cluster 21437642, 25 Dec 11:12 → 26 Dec 04:38): 3000 jobs, all return value 0, 5.3–16.4 h, 650–810 MB.
+Combined 26 Dec (lxplus).

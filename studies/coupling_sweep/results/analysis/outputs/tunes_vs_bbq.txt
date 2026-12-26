@@ -1,0 +1,13 @@
+== slow_sweep: qx 20.13 qy 20.18 xi 1.0/0.35
+  delta (-1e-03,0e+00]: Qx BBQ 0.1060 model 0.1161 | Qy BBQ 0.2030 model 0.1749  (n 11, 11)
+  delta (-2e-03,-1e-03]: Qx BBQ 0.0963 model 0.0959 | Qy BBQ 0.1976 model 0.1666  (n 11, 11)
+  delta (-3e-03,-2e-03]: Qx BBQ 0.0832 model 0.0775 | Qy BBQ 0.1907 model 0.1574  (n 10, 10)
+  delta (-4e-03,-3e-03]: Qx BBQ 0.0694 model 0.0604 | Qy BBQ 0.1822 model 0.1469  (n 11, 10)
+  delta (-5e-03,-4e-03]: Qx BBQ 0.0569 model 0.0462 | Qy BBQ 0.1743 model 0.1364  (n 8, 7)
+== coupling_sweep c0.03: qx 20.133 qy 20.204 xi 0.93/0.23
+  delta (-1e-03,0e+00]: Qx BBQ 0.1060 model 0.1255 | Qy BBQ 0.2030 model 0.2021  (n 11, 11)
+  delta (-2e-03,-1e-03]: Qx BBQ 0.0963 model 0.1065 | Qy BBQ 0.1976 model 0.1968  (n 11, 11)
+  delta (-3e-03,-2e-03]: Qx BBQ 0.0832 model 0.0890 | Qy BBQ 0.1907 model 0.1909  (n 10, 10)
+  delta (-4e-03,-3e-03]: Qx BBQ 0.0694 model 0.0726 | Qy BBQ 0.1822 model 0.1838  (n 11, 10)
+  delta (-5e-03,-4e-03]: Qx BBQ 0.0569 model 0.0589 | Qy BBQ 0.1743 model 0.1768  (n 8, 7)
+

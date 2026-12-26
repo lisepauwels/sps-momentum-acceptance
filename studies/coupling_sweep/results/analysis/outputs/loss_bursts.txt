@@ -1,0 +1,17 @@
+== cminus_qr1 (|C-| 0.0058): bursts at delta [-6.33 -5.53 -4.93 -4.53] e-3, losses [2218 3198 1845 1017], model Qx [0.0351 0.0448 0.0526 0.058 ], Qy [0.1547 0.1635 0.1697 0.1737]
+   -6.33e-3: own delta (5/50/95 %) [-0.00637 -0.00622 -0.00607], elements [('vcak.42501.a_aper', 2095), ('vcak.41101.a_aper', 109)], median |x| 41.5 mm, |y| 2.2 mm
+   -5.53e-3: own delta (5/50/95 %) [-0.00563 -0.00546 -0.00525], elements [('vcak.42501.a_aper', 2026), ('vcak.41101.a_aper', 942)], median |x| 41.5 mm, |y| 2.8 mm
+   -4.93e-3: own delta (5/50/95 %) [-0.00501 -0.00486 -0.00468], elements [('vcak.42501.a_aper', 837), ('vcak.41101.a_aper', 769)], median |x| 41.5 mm, |y| 2.8 mm
+   -4.53e-3: own delta (5/50/95 %) [-0.00455 -0.00446 -0.00437], elements [('vcak.41101.a_aper', 450), ('vcak.42501.a_aper', 394)], median |x| 41.5 mm, |y| 2.9 mm
+== cminus_c0.02 (|C-| 0.0179): bursts at delta [-6.23 -5.48 -4.93 -4.48] e-3, losses [2683 3558 1985 1056], model Qx [0.0353 0.0446 0.0519 0.0582], Qy [0.1566 0.1647 0.1703 0.1746]
+   -6.23e-3: own delta (5/50/95 %) [-0.00627 -0.00611 -0.00597], elements [('vcak.42501.a_aper', 2624), ('vcak.12501.a_aper', 50)], median |x| 41.4 mm, |y| 3.6 mm
+   -5.48e-3: own delta (5/50/95 %) [-0.00558 -0.0054  -0.00519], elements [('vcak.42501.a_aper', 2910), ('vcak.12501.a_aper', 315)], median |x| 41.5 mm, |y| 3.2 mm
+   -4.93e-3: own delta (5/50/95 %) [-0.005   -0.00486 -0.00469], elements [('vcak.42501.a_aper', 1358), ('vcak.41101.a_aper', 334)], median |x| 41.4 mm, |y| 3.7 mm
+   -4.48e-3: own delta (5/50/95 %) [-0.00451 -0.00441 -0.00432], elements [('vcak.42501.a_aper', 611), ('vcak.41101.a_aper', 260)], median |x| 41.5 mm, |y| 3.4 mm
+== cminus_c0.03 (|C-| 0.0279): bursts at delta [-6.08 -5.33 -4.78 -4.38] e-3, losses [2392 3745 2507 1292], model Qx [0.0354 0.0452 0.0528 0.0586], Qy [0.1595 0.1674 0.1727 0.1764]
+   -6.08e-3: own delta (5/50/95 %) [-0.00611 -0.00598 -0.00583], elements [('vcak.42501.a_aper', 2158), ('vcak.12501.a_aper', 233)], median |x| 41.3 mm, |y| 5.2 mm
+   -5.33e-3: own delta (5/50/95 %) [-0.00543 -0.00528 -0.00505], elements [('vcak.42501.a_aper', 2732), ('vcak.12501.a_aper', 983)], median |x| 41.3 mm, |y| 5.0 mm
+   -4.78e-3: own delta (5/50/95 %) [-0.00487 -0.00473 -0.00453], elements [('vcak.42501.a_aper', 1553), ('vcak.12501.a_aper', 848)], median |x| 41.2 mm, |y| 5.5 mm
+   -4.38e-3: own delta (5/50/95 %) [-0.00439 -0.00431 -0.00422], elements [('vcak.42501.a_aper', 869), ('vcak.12501.a_aper', 351)], median |x| 41.3 mm, |y| 5.0 mm
+== slow_sweep slow0.03125: N 10000, lost 9990, bursts at [-5.08 -4.33 -3.78 -3.28 -2.93 -2.58] e-3, losses [233 657 801 488 290 164]
+

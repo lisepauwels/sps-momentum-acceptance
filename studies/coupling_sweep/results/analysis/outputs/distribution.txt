@@ -1,0 +1,9 @@
+seeds of the first jobs (file order) [  0   1  10 100]
+turn-0 x of the first 5 particles, first 4 jobs [mm]:
+[[ -2.479   2.824   1.24   -0.206  -5.634]
+ [-10.227  -9.405  -0.875  -1.681  -6.938]
+ [ -6.216   0.011   3.104  -6.753  -4.488]
+ [ -3.826  -5.232   0.351   4.562   3.306]]
+different turn-0 x over 5000 turn-by-turn particles: 5000 | sigma_z 0.2230 m | sigma_delta 1.134e-03
+lost 49993 of 50000, on 24980 different turns
+
