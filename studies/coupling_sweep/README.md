@@ -53,8 +53,11 @@ particles per job turn by turn; ~6.5 GB). About 15 min per case. Figures on the 
 
 Figures per case: losses, emittances (mean J per block, the particles alive when 70 % is left), waterfall of the
 pickup-like signal, BBQ comparison (bbq and waterfall style; one colour scale for all simulated panels, one for the
-BBQ); `compare/compare.png`: the cases together, with the amplitude of the Qx line in H and V and the BBQ points. The
-`_tbt` files are not plotted yet.
+BBQ); `compare/compare.png`: the cases together, with the amplitude of the Qx line in H and V and the BBQ points. From the `_tbt` files
+(`python results/phase_space.py results/combined results/Figures --cases ...`, run locally on the copied files):
+`phase_space_particle.png` (longest-living particle that stays in the bucket), `phase_space_particle_unbunched.png`
+(longest-living particle that leaves the bucket) and `phase_space_bunch.png` (the 5000 turn-by-turn particles every 100
+turns): X-PX, Y-PY and zeta against delta - delta_sweep, coloured by turn.
 
 Full run (cluster 21437642, 25 Dec 11:12 → 26 Dec 04:38): 3000 jobs, all return value 0, 5.3–16.4 h, 650–810 MB.
 Combined 26 Dec (lxplus).
