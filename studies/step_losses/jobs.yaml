@@ -1,0 +1,14 @@
+# The cminus_c0.02 machine of coupling_sweep (16 June 2025 orbit, |C-| 0.018, sextupole rolls sr41, May 2026 errors), MD
+# speed (0.03125 Hz/turn, full 3370 Hz), with a Qx offset per job (Gaussian, rms qx_rms). Jobs stop when all their
+# particles are lost. Output: studies/step_losses/<case>/job_<i>/
+# Arguments: quad roll set, sextupole roll set (data/sext_rolls.json), seed of the bunch, particles per job, qx_rms
+qxspread_0.003:
+    - runfile: scripts/script.py
+      args: [[c0.02_qr1], [sr41], [$JOBID], [50], [0.003]]
+      num_jobs: 200      # 200 x 50 = 10 000 particles, seeds 0-199 as the reference jobs
+
+# Test first: comment out the case above and uncomment this (1 job, 50 particles)
+# test_qxspread_0.003:
+#     - runfile: scripts/script.py
+#       args: [[c0.02_qr1], [sr41], [$JOBID], [50], [0.003]]
+#       num_jobs: 1
