@@ -16,6 +16,51 @@ output of every script, as used in the tables below, is in `outputs/<script>.txt
 | `amplitude_vs_particles.py` | Qx line amplitude of the tests (50 particles) against the full run (50 000) |
 | `synchrotron_tune.py` | Qs from the turn-by-turn particles and from the H spectrum |
 | `spectral_lines.py` | which lines are in the H and V spectra, against the background |
+| `tune_slopes.py` | Qx slope and mean where the BBQ fit uses Qx (\|δ\| > 2e-3): BBQ, model of the fit, this line |
+| `bucket_escape.py` | particles that leave the bucket (survivors, turn-by-turn particles), drift of the bucket centre |
+
+## Conclusions (27 Dec 2026)
+
+The coupling sweep does not reproduce the strong growth of the Qx line in V that the BBQ shows near the end of the
+sweep: more |C−| makes the coupling lines stronger from the start, not near the end.
+
+1. **Losses come in bursts at fixed tunes.** The surviving fraction drops in steps (in the MD the BCT goes down
+   smoothly). The bursts are at δ ≈ −4.5, −4.9, −5.5, −6.3e-3 and sit at the same model Qx (0.058, 0.052, 0.045, 0.035)
+   for all three couplings: they follow Qx(δ), not the bunch. Almost all are lost horizontally at |x| ≈ 41.5 mm, mostly
+   on `vcak.42501`. First loss at turn 32 476 / 33 800 / 31 929 (qr1 / c0.02 / c0.03). Not understood: these Qx are not
+   obviously low-order resonances.
+2. **The survivors are not bunched beam.** All 8 / 7 / 6 survivors left the bucket around δ_sweep −2.3 to −3.6e-3 and
+   keep their own δ (−1 to −2e-3) while the bucket goes on to −9.5e-3: the intensity left at the end is coasting beam.
+3. **Spectra: the coupling lines are the strongest after the main lines; third order is weaker.**
+
+   | line | × background | with more \|C−\| |
+   |---|---|---|
+   | main lines (Qx in H, Qy in V) | thousands | |
+   | coupling lines (Qy in H, Qx in V) | hundreds | grow, from the start of the sweep |
+   | 2Qy in H (f1002 / f1020, normal sextupole) | 15–30, until about −3e-3 | hardly change |
+   | 3Qx in V (f0310 / f3010) | 10–16 | no change |
+   | 2Qy in V | 1–7 | barely there |
+
+   Qx in V does not grow strongly towards the end in any case (c0.03: about 330 → 490 → 530 → 350 → 250 × background from
+   0 to −5e-3). Absolute amplitudes mean little: the Qx line of the simulation comes mostly from the random centroid of the
+   finite number of particles (the 50-particle tests were √1000 ≈ 32× higher), so only the comparison between cases is
+   meaningful, not the amplitude against the BBQ.
+4. **Emittances.** In `compare.png`, εx grows more near the end with higher |C−|, and Qx in V is higher with higher |C−|
+   (not quantified yet).
+5. **Tunes against the BBQ.** Qy matches. Qx is 0.01–0.02 too high near δ = 0. The BBQ fit uses Qx only for |δ| > 2e-3
+   (offset + slope); there the model matches the mean (NEG: 0.0749 against 0.0739) but is steeper than the measurement
+   on both sides (NEG 15.8 against 13.6, POS 15.4 against 12.7), so it overshoots towards δ = 0, which the fit leaves out.
+   The nonlinear chromaticity of the model (error model) and of the machine differ. Possible: include Qx for
+   |δ| < 2e-3 if reliable, or also fit the second-order chromaticity.
+6. **Phase space.** Transverse round, no visible third-order (triangular) deformation; a few particles keep a large
+   constant Jy for long. Longitudinally the bunch first fills the bucket out to the separatrix, then the large synchrotron
+   amplitudes are lost first (the bucket empties from the outside in). The bucket centre drifts from `delta_sweep` by
+   +1.3e-4 in δ and +0.08 m in ζ by the end; guess: higher-order momentum compaction (`delta_sweep` and the RFSweep time
+   delay are linear in Δf). Small next to the bucket height (±3e-3).
+
+Open: why the losses come in bursts at those Qx; what the BBQ's late "coupling increase" is, since this model does not
+produce it; the fit of the Qx / chromaticity. `sext_roll_sweep` tests whether the sextupole rolls change the
+third-order lines and the bursts.
 
 ## Start of the sweep against the BBQ points (`tunes_vs_bbq.py`)
 
@@ -30,9 +75,18 @@ study (20.133 / 20.204, ξ 0.93 / 0.23, fitted on the BBQ by `model_adapted.csv`
 | −3…−4e-3 | 0.069 | 0.060 | 0.073 | 0.182 | 0.147 | 0.184 |
 | −4…−5e-3 | 0.057 | 0.046 | 0.059 | 0.174 | 0.136 | 0.177 |
 
-Qy now matches. Qx is now about 0.01–0.02 higher at the start: the BBQ fit uses both sides (NEG and POS) and leaves out Qx
-near δ = 0, and the slope of Qx on the NEG side alone is about 12 against 17 in the model. Open: keep these lines, or refit
-Qx / ξx to the NEG points only.
+Qy now matches. Qx is now about 0.01–0.02 higher at the start. Why (`tune_slopes.py`): the BBQ fit
+(`bbq_framework/rf_sweep/rf_sweep_tunes.py`, `adjust()`) fits offset + slope of measured − model, with Qx only for
+|δ| > 2e-3 (central Qx band) on both sides. In that range:
+
+| | slope dQx/dδ NEG (−4.7…−2e-3) | mean Qx NEG | slope POS (+2…+5e-3) |
+|---|---|---|---|
+| BBQ, central Qx band | 13.6 | 0.0739 | 12.7 |
+| model of the BBQ fit | 15.8 | 0.0743 | 15.4 |
+| this line (c0.02) | 15.8 | 0.0749 | (no optics there) |
+
+The model is steeper than the measurement by 2–3 on both sides, so the straight-line fit matches the mean of that range
+and overshoots towards δ = 0, which it leaves out. Not a NEG-only problem: the nonlinear chromaticity differs.
 
 ## Amplitude of the tests against the full run (`amplitude_vs_particles.py`)
 

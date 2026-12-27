@@ -36,5 +36,7 @@ for case in CASES:
 
 s = np.load(SLOW_SWEEP / 'slow0.03125.npz')
 lost, at, h, e, pk = bursts(s, s['delta_sweep'], 0.006)
-print(f"== slow_sweep slow0.03125: N {len(s['state'])}, lost {lost.sum()}, bursts at {np.round((e[pk] + 2.5e-5) * 1e3, 2)} e-3, "
-      f"losses {h[pk]}")
+centre = e[pk] + 2.5e-5
+print(f"== slow_sweep slow0.03125 (20.13 / 20.18, xi 1.0 / 0.35): N {len(s['state'])}, lost {lost.sum()}, bursts at "
+      f"{np.round(centre * 1e3, 2)} e-3, losses {h[pk]}, model Qx {np.round(np.interp(centre, s['opt_delta'], s['opt_qx']) % 1, 4)}, "
+      f"Qy {np.round(np.interp(centre, s['opt_delta'], s['opt_qy']) % 1, 4)}")

@@ -1,0 +1,15 @@
+== cminus_qr1: 8 survivors of 50000, own delta in the last block [-1.27 -1.31 -0.98 -0.5  -1.63  1.82 -1.21 -1.46] e-3, delta_sweep at the end -9.48e-3
+   turn-by-turn particles (5000): 3 leave the bucket, at delta_sweep [-2.67 -3.19 -2.26] e-3, alive until turn [107900  39277 107900]
+   particle 1095 (longest in the bucket), turns 0-1000: zeta -0.0038..+0.0036 m, delta - delta_sweep -1.92e-05..+1.98e-05
+   particle 1095 (longest in the bucket), turns 40000-41000: zeta +0.0361..+0.0435 m, delta - delta_sweep +1.58e-05..+5.61e-05
+   particle 1095 (longest in the bucket), turns 80000-81000: zeta +0.0760..+0.0833 m, delta - delta_sweep +9.66e-05..+1.38e-04
+== cminus_c0.02: 7 survivors of 50000, own delta in the last block [-1.35 -0.91 -1.62 -1.59  1.83 -1.15 -1.31] e-3, delta_sweep at the end -9.48e-3
+   turn-by-turn particles (5000): 3 leave the bucket, at delta_sweep [-3.22 -3.56 -2.53] e-3, alive until turn [ 39635  42501 107900]
+   particle 1095 (longest in the bucket), turns 0-1000: zeta -0.0038..+0.0036 m, delta - delta_sweep -1.92e-05..+1.98e-05
+   particle 1095 (longest in the bucket), turns 40000-41000: zeta +0.0361..+0.0435 m, delta - delta_sweep +1.65e-05..+5.67e-05
+   particle 1095 (longest in the bucket), turns 80000-81000: zeta +0.0761..+0.0832 m, delta - delta_sweep +9.95e-05..+1.40e-04
+== cminus_c0.03: 6 survivors of 50000, own delta in the last block [-1.32 -1.63 -1.11 -1.49  1.83 -1.94] e-3, delta_sweep at the end -9.49e-3
+   turn-by-turn particles (5000): 3 leave the bucket, at delta_sweep [-3.18 -3.12 -2.34] e-3, alive until turn [ 44121  44699 107900]
+   particle 1095 (longest in the bucket), turns 0-1000: zeta -0.0038..+0.0036 m, delta - delta_sweep -1.92e-05..+1.98e-05
+   particle 1095 (longest in the bucket), turns 40000-41000: zeta +0.0361..+0.0435 m, delta - delta_sweep +1.76e-05..+5.79e-05
+   particle 1095 (longest in the bucket), turns 80000-81000: zeta +0.0763..+0.0833 m, delta - delta_sweep +1.05e-04..+1.45e-04
