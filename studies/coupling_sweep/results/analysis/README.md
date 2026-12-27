@@ -180,5 +180,80 @@ Interpretation:
   (3Qx − Qy) or f3010 (3Qx + Qy).
 - 2Qy in V is only 1–7× the background: slightly higher with more coupling (it could be the H 2Qy line coupled into V), but
   barely there.
+- The ratios to the background hardly depend on the number of particles: `test_c0.02` (50) and `cminus_c0.02`
+  (50 000) give about the same, since line and background both come from the random centroid. So the ratios can be
+  compared between runs with different numbers of particles; the absolute amplitudes cannot.
 - Without the clean-window cut, "3Qx" in V below −3e-3 reaches up to about 2000×, and "2Qx" in V around −2 to −3e-3 up to
   about 3000×: there these lines fall on Qy and its sidebands, so those values are not 3Qx or 2Qx.
+
+## The same lines in slow_sweep (`spectral_lines_slow_sweep.py`)
+
+The measurement of `spectral_lines.py`, unchanged, on slow_sweep at MD speed (`slow0.03125`: 10 000 particles, May
+2026 orbit with quad rolls qr3, 20.13 / 20.18, ξ 1.0 / 0.35, sr41; Qs 0.0115 as here). slow_sweep sweeps at 0.5 Hz/turn until
+δ = −1e-3 and at MD speed after, so its −1…−2e-3 bin, where every line is about 10× higher, holds the change of speed; the
+comparison below is from −2e-3 on. Median ratio to the background (`outputs/spectral_lines_slow_sweep.txt`), against
+`cminus_c0.02`:
+
+| line | slow_sweep −2…−3 / −3…−4 / −4…−5e-3 | cminus_c0.02 −2…−3 / −3…−4 / −4…−5e-3 |
+|---|---|---|
+| H: Qx (1,0) | 552 / 662 / 523 | 3241 / 1020 / 275 |
+| H: Qy (0,1) | 35 / 30 / 28 | 606 / 156 / 23 |
+| H: 2Qy (0,2) | 2.8 / 2.5 / 2.4 | 13.5 / 5.2 / 2.7 |
+| H: 3Qx (3,0) | 2.9 / – / – | 1.1 / 1.9 / – |
+| V: Qy (0,1) | 1124 / 1065 / 812 | 6393 / 12153 / 3236 |
+| V: Qx (1,0) | 75 / 116 / 110 | 267 / 415 / 283 |
+| V: 3Qx (3,0) | 5.0 / – / – | 8.9 / (1 window) / – |
+| V: 2Qy (0,2) | 2.6 / 2.6 / 2.7 | 2.6 / 5.4 / 2.8 |
+
+The coupling lines (Qy in H, Qx in V) are there in slow_sweep too, and 3Qx in V weakly. 2Qy in H is not: 2.4–2.8× the
+background, against 13.5 at −2…−3e-3 here.
+
+## Lines in the spectra of the particles (`particle_lines.py`, `../harmonics.py`)
+
+`../harmonics.py` takes 12 NAFF harmonics of the normalised X − iPX and Y − iPY of each of the 5000 turn-by-turn
+particles (windows of 243 turns every 1000 turns) and saves them in `combined/<case>_harmonics.npz`. The figures are
+`Figures/<case>/harmonics_particles_waterfall.png` (the per-particle waterfall) and `harmonics_particles_tune_diagram.png`.
+
+`particle_lines.py` labels each harmonic as a·Qx + b·Qy + c·Qs, using the particle's own Qx and Qy (its strongest line
+in H and in V in that window) and its own Qs. The table gives each line family (a, b), summed over its sidebands c, as a
+share of the amplitude that is not the main line. Output: `outputs/particle_lines.txt`. The three cases give nearly the
+same numbers; qr1:
+
+| δ of the sweep | H, besides Qx | V, besides Qy |
+|---|---|---|
+| 0…−2e-3 | Qx − Qy 27 %, Qy 18 %, 2Qx − Qy 16 %, 2Qx 9 % | 2Qx 36 %, Qx 16 %, 3Qx 6 % |
+| −2…−4e-3 | Qx − Qy 29 %, 2Qx − Qy 26 %, 2Qx 16 % | 3Qx 33 %, 2Qx 26 %, Qy ∓ Qx 9 % / 7 % |
+| −4…−5e-3 | 2Qx − Qy 31 %, 2Qx 21 %, Qx − Qy 13 % | 3Qx 32 %, Qy − Qx 28 %, Qy + Qx 15 % |
+| −5…−6e-3 | 2Qx − Qy 29 %, 2Qx 16 % | 3Qx 30 %, Qy − Qx 27 %, Qy + Qx 23 % |
+| −6…−7e-3 | 2Qx 27 %, 2Qx − Qy 13 % | Qy − Qx 33 %, Qy + Qx 31 %, 3Qx 12 % |
+
+Frequencies are folded into [0, 0.5].
+The two lines in V that move towards Qy during the sweep are Qy − Qx and Qy + Qx. The frequencies are saved as |f|, so
+the sign that would tell apart the sources is lost. In omc3 (`rdt._determine_line`), Qy − Qx in V is f1011 or f0120,
+and Qy + Qx in V is f0111 or f1020. f1011 and f0111 drive the integer Qx; f0120 and f1020 drive 2Qy − Qx and Qx + 2Qy.
+Where families and their sidebands overlap (early in the sweep, e.g. 2Qx ≈ Qy + 5 Qs in V), the labels are mixed.
+
+## Crossings and losses (`../crossings.py`, `loss_sidebands.py`)
+
+`Figures/<case>/crossings.png`: the per-particle H and V waterfalls and the losses of all 50 000 particles (per 5e-5 of
+δ, with the surviving fraction) on a shared δ axis. The horizontal lines mark where the bunch tune crosses a resonance.
+The bunch tune is the median of the measured particle tunes per 1e-4 of δ; its Qs is the median own Qs, 0.0114. The
+betatron resonances go up to third order, plus the integer sidebands Qx − m·Qs = 20. Crossings:
+
+| crossing | qr1 | c0.02 | c0.03 |
+|---|---|---|---|
+| 2Qx − Qy | −2.15e-3 | −2.13e-3 | −2.10e-3 |
+| Qx − 6Qs | −3.88e-3 | −3.85e-3 | −3.80e-3 |
+| Qx − 5Qs | −4.69e-3 | −4.65e-3 | −4.57e-3 |
+| Qx − 4Qs | −5.55e-3 | −5.49e-3 | −5.39e-3 |
+| Qx − 3Qs | −6.51e-3 | −6.41e-3 | −6.27e-3 |
+
+(Qx − 7Qs and Qx − 8Qs are crossed at −3.1e-3 and −2.4e-3, before any loss.) The loss bursts of qr1 are at −4.53,
+−4.93, −5.53 and −6.33e-3, so with the median Qs they do not sit on these lines, except Qx − 4Qs.
+
+`Figures/<case>/loss_sidebands.png` and `outputs/loss_sidebands_<case>.txt` show the same thing per particle. For each lost
+turn-by-turn particle, r = (Qx − 20)/Qs is taken with its measured Qx in the last window before the loss and its own Qs
+(peak of the spectrum of ζ over turns 0–16384; it changes by less than 4.1e-5 between the two halves of the run). With
+its own Qs, the losses cluster at whole r: qr1 bursts at r = 6.05, 5.06, 4.05, 3.05. With the median Qs they do not
+(5.37, 4.85, 4.11, 3.23). The own Qs of the lost particles rises from burst to burst (median 0.0101, 0.0109, 0.0115,
+0.0121), so each burst takes particles of one synchrotron amplitude.

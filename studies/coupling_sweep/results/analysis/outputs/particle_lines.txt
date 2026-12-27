@@ -1,0 +1,42 @@
+
+== cminus_qr1: 301552 windows of 5000 particles, own Qs median 0.0114
+  H: families other than the main (1, 0), share of their summed relative amplitude
+    delta +0..-2e-3 (111365 windows; main family 87% of all): other 29%, (1, -1) 27%, (0, 1) 18%, (2, -1) 16%, (2, 0) 9%, (3, 0) 0%, (0, 2) 0%, (1, 2) 0%
+    delta -2..-4e-3 (105916 windows; main family 85% of all): (1, -1) 29%, (2, -1) 26%, other 24%, (2, 0) 16%, (0, 1) 5%, (3, 0) 1%, (0, 2) 0%, (1, 2) 0%
+    delta -4..-5e-3 (49270 windows; main family 87% of all): (2, -1) 31%, other 30%, (2, 0) 21%, (1, -1) 13%, (3, 0) 4%, (0, 1) 1%, (0, 2) 0%, (1, 2) 0%
+    delta -5..-6e-3 (25840 windows; main family 88% of all): other 48%, (2, -1) 29%, (2, 0) 16%, (3, 0) 5%, (1, -1) 2%, (0, 2) 0%, (0, 1) 0%, (1, -2) 0%
+    delta -6..-7e-3 (8838 windows; main family 87% of all): other 53%, (2, 0) 27%, (2, -1) 13%, (3, 0) 6%, (0, 2) 0%, (1, -1) 0%, (0, 1) 0%, (1, -2) 0%
+  V: families other than the main (0, 1), share of their summed relative amplitude
+    delta +0..-2e-3 (111365 windows; main family 91% of all): other 38%, (2, 0) 36%, (1, 0) 16%, (3, 0) 6%, (1, -1) 2%, (1, -2) 1%, (2, -1) 1%, (1, 1) 1%
+    delta -2..-4e-3 (105916 windows; main family 90% of all): (3, 0) 33%, (2, 0) 26%, other 21%, (1, -1) 9%, (1, 1) 7%, (1, 0) 3%, (2, -1) 1%, (2, 1) 1%
+    delta -4..-5e-3 (49270 windows; main family 90% of all): (3, 0) 32%, (1, -1) 28%, (1, 1) 15%, other 13%, (2, 0) 8%, (2, -1) 2%, (2, 1) 1%, (1, 0) 1%
+    delta -5..-6e-3 (25840 windows; main family 93% of all): (3, 0) 30%, (1, -1) 27%, (1, 1) 23%, other 10%, (2, -1) 3%, (2, 0) 3%, (2, 1) 2%, (1, 0) 1%
+    delta -6..-7e-3 (8838 windows; main family 94% of all): (1, -1) 33%, (1, 1) 31%, (3, 0) 12%, other 10%, (2, -1) 5%, (2, 1) 5%, (1, 0) 2%, (2, 0) 1%
+
+== cminus_c0.02: 299100 windows of 5000 particles, own Qs median 0.0114
+  H: families other than the main (1, 0), share of their summed relative amplitude
+    delta +0..-2e-3 (111384 windows; main family 87% of all): other 29%, (1, -1) 27%, (0, 1) 18%, (2, -1) 17%, (2, 0) 9%, (3, 0) 0%, (0, 2) 0%, (2, 1) 0%
+    delta -2..-4e-3 (106061 windows; main family 86% of all): (2, -1) 27%, (1, -1) 25%, other 24%, (2, 0) 17%, (0, 1) 5%, (3, 0) 1%, (0, 2) 0%, (1, -2) 0%
+    delta -4..-5e-3 (48974 windows; main family 87% of all): (2, -1) 33%, other 28%, (2, 0) 21%, (1, -1) 12%, (3, 0) 4%, (0, 1) 1%, (0, 2) 0%, (1, -2) 0%
+    delta -5..-6e-3 (24899 windows; main family 89% of all): other 50%, (2, -1) 22%, (2, 0) 19%, (3, 0) 6%, (1, -1) 3%, (0, 2) 0%, (0, 1) 0%, (1, 2) 0%
+    delta -6..-7e-3 (7625 windows; main family 88% of all): other 49%, (2, 0) 32%, (2, -1) 12%, (3, 0) 6%, (0, 2) 0%, (1, -1) 0%, (1, -2) 0%, (1, 2) 0%
+  V: families other than the main (0, 1), share of their summed relative amplitude
+    delta +0..-2e-3 (111384 windows; main family 90% of all): other 38%, (2, 0) 33%, (1, 0) 17%, (3, 0) 6%, (1, -2) 1%, (1, -1) 1%, (2, -1) 1%, (2, 1) 1%
+    delta -2..-4e-3 (106061 windows; main family 90% of all): (3, 0) 33%, (2, 0) 23%, other 22%, (1, -1) 9%, (1, 1) 7%, (1, 0) 3%, (2, -1) 1%, (2, 1) 1%
+    delta -4..-5e-3 (48974 windows; main family 90% of all): (3, 0) 33%, (1, -1) 26%, (1, 1) 15%, other 14%, (2, 0) 7%, (2, -1) 2%, (1, 0) 2%, (2, 1) 1%
+    delta -5..-6e-3 (24899 windows; main family 93% of all): (1, -1) 26%, (1, 1) 25%, (3, 0) 23%, other 14%, (2, -1) 3%, (2, 0) 3%, (1, 0) 3%, (2, 1) 2%
+    delta -6..-7e-3 (7625 windows; main family 93% of all): (1, -1) 30%, (1, 1) 28%, other 14%, (3, 0) 10%, (1, 0) 6%, (2, -1) 5%, (2, 1) 4%, (2, 0) 3%
+
+== cminus_c0.03: 288863 windows of 5000 particles, own Qs median 0.0114
+  H: families other than the main (1, 0), share of their summed relative amplitude
+    delta +0..-2e-3 (111367 windows; main family 87% of all): other 28%, (1, -1) 27%, (2, -1) 18%, (0, 1) 17%, (2, 0) 9%, (3, 0) 0%, (0, 2) 0%, (2, 1) 0%
+    delta -2..-4e-3 (105868 windows; main family 85% of all): (1, -1) 31%, (2, -1) 25%, other 21%, (2, 0) 17%, (0, 1) 4%, (3, 0) 1%, (0, 2) 0%, (1, -2) 0%
+    delta -4..-5e-3 (45790 windows; main family 88% of all): (2, -1) 33%, other 30%, (2, 0) 22%, (1, -1) 9%, (3, 0) 5%, (0, 1) 1%, (0, 2) 0%, (1, 2) 0%
+    delta -5..-6e-3 (21124 windows; main family 90% of all): other 43%, (2, -1) 24%, (2, 0) 23%, (3, 0) 6%, (1, -1) 4%, (0, 2) 0%, (0, 1) 0%, (1, -2) 0%
+    delta -6..-7e-3 (4672 windows; main family 88% of all): other 45%, (2, 0) 39%, (2, -1) 11%, (3, 0) 5%, (1, -1) 0%, (0, 2) 0%, (0, 1) 0%, (1, -2) 0%
+  V: families other than the main (0, 1), share of their summed relative amplitude
+    delta +0..-2e-3 (111367 windows; main family 90% of all): other 38%, (2, 0) 31%, (1, 0) 19%, (3, 0) 6%, (2, -1) 2%, (1, -2) 1%, (1, -1) 1%, (1, 1) 1%
+    delta -2..-4e-3 (105868 windows; main family 89% of all): (3, 0) 31%, (2, 0) 23%, other 23%, (1, -1) 9%, (1, 1) 7%, (1, 0) 4%, (2, -1) 2%, (2, 1) 1%
+    delta -4..-5e-3 (45790 windows; main family 91% of all): (3, 0) 32%, (1, -1) 26%, (1, 1) 16%, other 16%, (2, 0) 5%, (1, 0) 3%, (2, -1) 2%, (2, 1) 1%
+    delta -5..-6e-3 (21124 windows; main family 93% of all): (1, -1) 26%, (1, 1) 24%, (3, 0) 20%, other 18%, (1, 0) 5%, (2, 0) 4%, (2, -1) 2%, (2, 1) 1%
+    delta -6..-7e-3 (4672 windows; main family 93% of all): (1, -1) 30%, (1, 1) 27%, (3, 0) 12%, other 12%, (1, 0) 7%, (2, -1) 4%, (2, 1) 4%, (2, 0) 3%

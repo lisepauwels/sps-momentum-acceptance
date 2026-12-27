@@ -31,8 +31,33 @@ def write(zf, name, array):
         np.lib.format.write_array(fp, np.asanyarray(array), allow_pickle=False)
 
 
-for case_dir in sorted(p for p in jobs_dir.iterdir() if p.is_dir() and any(p.glob('job_*/*.npz'))):
+def done(case):
+    """Both output files there and readable: skip the case (rerun after a stop goes on where it was)."""
+    try:
+        for f in (out_dir / f'{case}.npz', out_dir / f'{case}_tbt.npz'):
+            with zipfile.ZipFile(f) as zf:
+                if 'seeds.npy' not in zf.namelist():
+                    return False
+        return True
+    except (OSError, zipfile.BadZipFile):
+        return False
+
+
+def readable(f):
+    try:
+        with zipfile.ZipFile(f) as zf:
+            return zf.testzip() is None
+    except (OSError, zipfile.BadZipFile):
+        return False
+
+
+def combine(case_dir):
     files = sorted(case_dir.glob('job_*/rf_sweep_*.npz'))
+    bad = [f for f in files if not readable(f)]
+    if bad:
+        print(f'{case_dir.name}: {len(bad)} unreadable job file(s) left out: ' + ', '.join(f.parent.name for f in bad),
+              flush=True)
+        files = [f for f in files if f not in bad]
     first = np.load(files[0])
     sums = {k: first[k].astype(np.float64) * 0 for k in SUMMED}
     per_particle = {k: [] for k in PER_PARTICLE}
@@ -41,15 +66,21 @@ for case_dir in sorted(p for p in jobs_dir.iterdir() if p.is_dir() and any(p.glo
         if i % 100 == 0:
             print(f'{case_dir.name}: job {i}/{len(files)}', flush=True)
         d = np.load(f)
-        if not np.array_equal(d['delta_sweep'], first['delta_sweep']):
-            raise SystemExit(f'{f}: other sweep than {files[0]}')
+        # the same sweep in every job; delta_sweep comes from each job's own twiss, so it can differ by rounding
+        # (seen: 1.5e-9 out of 9.5e-3 between worker nodes)
+        diff = np.max(np.abs(d['delta_sweep'] - first['delta_sweep']))
+        if diff > 1e-7:
+            raise ValueError(f'{f}: other sweep than {files[0]} (max difference of delta_sweep {diff:.2e})')
+        if diff > 0:
+            print(f'{case_dir.name}: {f.parent.name}: delta_sweep differs from {files[0].parent.name} by {diff:.1e} '
+                  f'(rounding), kept', flush=True)
         for k in SUMMED:
             sums[k] += d[k]
         for k in PER_PARTICLE:
             per_particle[k].append(d[k])
         seeds.append(int(d['seed']))
     if len(set(seeds)) != len(seeds):
-        raise SystemExit(f'{case_dir.name}: seeds not unique')
+        raise ValueError(f'{case_dir.name}: seeds not unique')
 
     out = out_dir / f'{case_dir.name}.npz'
     with zipfile.ZipFile(out, 'w', compression=zipfile.ZIP_DEFLATED, allowZip64=True) as zf:
@@ -76,3 +107,18 @@ for case_dir in sorted(p for p in jobs_dir.iterdir() if p.is_dir() and any(p.glo
                     fp.write(np.ascontiguousarray(np.load(f)[k]).tobytes())
     print(f'{case_dir.name}: {len(files)} jobs, {sum(len(p) for p in per_particle["state"])} particles -> {out}, {out_tbt}',
           flush=True)
+
+
+failed = []
+for case_dir in sorted(p for p in jobs_dir.iterdir() if p.is_dir() and any(p.glob('job_*/*.npz'))):
+    if done(case_dir.name):
+        print(f'{case_dir.name}: already combined, skipped', flush=True)
+        continue
+    try:
+        combine(case_dir)
+    except Exception as e:                       # one bad case must not stop the others
+        failed.append(case_dir.name)
+        print(f'{case_dir.name}: FAILED, {type(e).__name__}: {e}', flush=True)
+        for f in (out_dir / f'{case_dir.name}.npz', out_dir / f'{case_dir.name}_tbt.npz'):
+            f.unlink(missing_ok=True)
+print('failed cases: ' + (', '.join(failed) if failed else 'none'), flush=True)

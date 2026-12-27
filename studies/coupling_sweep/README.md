@@ -44,12 +44,12 @@ Combine on lxplus (EOS directly; through the mount it is slow), from `coupling_s
     python combine.py ../studies/coupling_sweep combined
 
 Per case `combined/<case>.npz` (sums per turn, J per block, losses; ~0.3 GB) and `combined/<case>_tbt.npz` (the 5
-particles per job turn by turn; ~6.5 GB). About 15 min per case. Figures on the Mac (plots.py needs
-`phd/data/bpms/bbq_framework`), with the repo's script and the EOS paths, then copy `combined/` and `Figures/` here:
+particles per job turn by turn; ~6.5 GB). About 15 min per case. Then copy `combined/` from EOS to the local
+`results/combined/` and make every figure locally on that copy (never through the `~/mnt/eos` mount, which is slow;
+plots.py needs `phd/data/bpms/bbq_framework`):
 
-    E=~/mnt/eos/Simulations/MomentumAcceptance/coupling_sweep/results
-    python results/plots.py $E/combined $E/Figures --cases cminus_qr1 cminus_c0.02 cminus_c0.03
-    python results/plots.py $E/combined $E/Figures --cases test_qr1 test_c0.02 test_c0.03 --compare-name compare_tests
+    python results/plots.py results/combined results/Figures --cases cminus_qr1 cminus_c0.02 cminus_c0.03
+    python results/plots.py results/combined results/Figures --cases test_qr1 test_c0.02 test_c0.03 --compare-name compare_tests
 
 Figures per case: losses, emittances (mean J per block, the particles alive when 70 % is left), waterfall of the
 pickup-like signal, BBQ comparison (bbq and waterfall style; one colour scale for all simulated panels, one for the

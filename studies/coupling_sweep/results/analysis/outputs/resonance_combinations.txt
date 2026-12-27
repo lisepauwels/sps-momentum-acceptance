@@ -1,0 +1,39 @@
+
+== cminus_qr1: 4998 lost particles; |change of Qx| between windows: median 5.2e-04 in the last 5 windows, 3.9e-04 earlier
+  4690 lost particles with tunes at the loss and 3000 turns before. g = A Qx + B Qy + C Qs (own tunes, last window before the loss); per group: R = |<exp(2 pi i g)>|, offset = arg / 2 pi (0: on the resonance). Listed: R > 0.8 and |offset| < 0.02, |A| + |B| <= 4, |C| <= 6, lowest |A| + |B| + |C| first; in brackets the offset 3000 turns before the loss
+   all lost (4690 particles): 9 of 208 combinations (at random about 8):
+     Qx-3Qs +0.014 (+0.017), Qx-4Qs +0.003 (+0.006), 3Qx-Qy+Qs -0.009 (-0.003), 3Qx-Qy+2Qs +0.002 (+0.008), Qx-5Qs -0.008 (-0.005), 3Qx-Qy+3Qs +0.014 (+0.020), Qx-6Qs -0.019 (-0.017), 2Qx-Qy+5Qs -0.012 (-0.009), 2Qx-Qy+6Qs -0.001 (+0.003)
+   burst -4.53e-3 (287 particles): 10 of 208 combinations (at random about 8):
+     3Qx-Qy +0.008 (+0.018), 3Qx-Qy-Qs -0.002 (+0.008), 3Qx-Qy+Qs +0.018 (+0.028), Qx-4Qs +0.020 (+0.024), Qx-5Qs +0.010 (+0.014), 3Qx-Qy-2Qs -0.012 (-0.002), Qx-6Qs -0.000 (+0.004), 2Qx-Qy+4Qs -0.012 (-0.007), 2Qx-Qy+5Qs -0.002 (+0.003), 2Qx-Qy+6Qs +0.008 (+0.013)
+   burst -4.93e-3 (598 particles): 10 of 208 combinations (at random about 8):
+     3Qx-Qy -0.003 (+0.003), 3Qx-Qy+Qs +0.007 (+0.013), Qx-4Qs +0.012 (+0.015), 3Qx-Qy-Qs -0.014 (-0.008), Qx-5Qs +0.001 (+0.004), 3Qx-Qy+2Qs +0.018 (+0.024), Qx-6Qs -0.010 (-0.007), 2Qx-Qy+4Qs -0.015 (-0.012), 2Qx-Qy+5Qs -0.004 (-0.001), 2Qx-Qy+6Qs +0.006 (+0.009)
+   burst -5.53e-3 (774 particles): 8 of 208 combinations (at random about 8):
+     Qx-3Qs +0.012 (+0.015), Qx-4Qs +0.001 (+0.004), 3Qx-Qy+Qs -0.012 (-0.005), 3Qx-Qy+2Qs -0.000 (+0.006), Qx-5Qs -0.011 (-0.008), 3Qx-Qy+3Qs +0.011 (+0.018), 2Qx-Qy+5Qs -0.013 (-0.009), 2Qx-Qy+6Qs -0.001 (+0.002)
+   burst -6.33e-3 (532 particles): 9 of 208 combinations (at random about 8):
+     Qx-2Qs +0.013 (+0.016), Qx-3Qs +0.001 (+0.004), Qx-4Qs -0.011 (-0.008), 3Qx-Qy+2Qs -0.020 (-0.015), 3Qx-Qy+3Qs -0.008 (-0.003), 2Qx-5Qs +0.014 (+0.019), 3Qx-Qy+4Qs +0.004 (+0.009), 2Qx-Qy+6Qs -0.009 (-0.007), 3Qx-Qy+5Qs +0.016 (+0.021)
+
+== cminus_c0.02: 4999 lost particles; |change of Qx| between windows: median 5.2e-04 in the last 5 windows, 3.9e-04 earlier
+  4645 lost particles with tunes at the loss and 3000 turns before. g = A Qx + B Qy + C Qs (own tunes, last window before the loss); per group: R = |<exp(2 pi i g)>|, offset = arg / 2 pi (0: on the resonance). Listed: R > 0.8 and |offset| < 0.02, |A| + |B| <= 4, |C| <= 6, lowest |A| + |B| + |C| first; in brackets the offset 3000 turns before the loss
+   all lost (4645 particles): 9 of 208 combinations (at random about 8):
+     Qx-3Qs +0.014 (+0.017), Qx-4Qs +0.003 (+0.006), 3Qx-Qy+Qs -0.011 (-0.004), 3Qx-Qy+2Qs +0.000 (+0.007), Qx-5Qs -0.009 (-0.006), 3Qx-Qy+3Qs +0.011 (+0.018), Qx-6Qs -0.020 (-0.017), 2Qx-Qy+5Qs -0.014 (-0.010), 2Qx-Qy+6Qs -0.002 (+0.001)
+   burst -4.48e-3 (287 particles): 9 of 208 combinations (at random about 8):
+     3Qx-Qy +0.007 (+0.018), 3Qx-Qy-Qs -0.003 (+0.008), 3Qx-Qy+Qs +0.017 (+0.028), Qx-5Qs +0.010 (+0.015), 3Qx-Qy-2Qs -0.013 (-0.002), Qx-6Qs +0.000 (+0.005), 2Qx-Qy+4Qs -0.014 (-0.007), 2Qx-Qy+5Qs -0.004 (+0.003), 2Qx-Qy+6Qs +0.006 (+0.013)
+   burst -4.93e-3 (597 particles): 10 of 208 combinations (at random about 8):
+     3Qx-Qy -0.005 (+0.001), 3Qx-Qy+Qs +0.005 (+0.012), Qx-4Qs +0.012 (+0.015), 3Qx-Qy-Qs -0.016 (-0.010), Qx-5Qs +0.001 (+0.004), 3Qx-Qy+2Qs +0.016 (+0.023), Qx-6Qs -0.010 (-0.007), 2Qx-Qy+4Qs -0.017 (-0.014), 2Qx-Qy+5Qs -0.006 (-0.003), 2Qx-Qy+6Qs +0.005 (+0.008)
+   burst -5.48e-3 (814 particles): 8 of 208 combinations (at random about 8):
+     Qx-3Qs +0.012 (+0.016), Qx-4Qs +0.001 (+0.004), 3Qx-Qy+Qs -0.013 (-0.006), 3Qx-Qy+2Qs -0.002 (+0.006), Qx-5Qs -0.011 (-0.007), 3Qx-Qy+3Qs +0.010 (+0.017), 2Qx-Qy+5Qs -0.014 (-0.010), 2Qx-Qy+6Qs -0.002 (+0.002)
+   burst -6.23e-3 (617 particles): 8 of 208 combinations (at random about 8):
+     Qx-2Qs +0.013 (+0.016), Qx-3Qs +0.001 (+0.004), Qx-4Qs -0.011 (-0.008), 3Qx-Qy+3Qs -0.010 (-0.004), 2Qx-5Qs +0.014 (+0.020), 3Qx-Qy+4Qs +0.002 (+0.008), 2Qx-Qy+6Qs -0.011 (-0.008), 3Qx-Qy+5Qs +0.014 (+0.020)
+
+== cminus_c0.03: 4999 lost particles; |change of Qx| between windows: median 5.9e-04 in the last 5 windows, 4.0e-04 earlier
+  4677 lost particles with tunes at the loss and 3000 turns before. g = A Qx + B Qy + C Qs (own tunes, last window before the loss); per group: R = |<exp(2 pi i g)>|, offset = arg / 2 pi (0: on the resonance). Listed: R > 0.8 and |offset| < 0.02, |A| + |B| <= 4, |C| <= 6, lowest |A| + |B| + |C| first; in brackets the offset 3000 turns before the loss
+   all lost (4677 particles): 9 of 208 combinations (at random about 8):
+     Qx-3Qs +0.015 (+0.018), Qx-4Qs +0.004 (+0.007), 3Qx-Qy+Qs -0.011 (-0.004), 3Qx-Qy+2Qs +0.000 (+0.008), Qx-5Qs -0.007 (-0.004), 3Qx-Qy+3Qs +0.012 (+0.019), Qx-6Qs -0.019 (-0.015), 2Qx-Qy+5Qs -0.014 (-0.010), 2Qx-Qy+6Qs -0.003 (+0.001)
+   burst -4.38e-3 (333 particles): 9 of 208 combinations (at random about 8):
+     3Qx-Qy +0.008 (+0.017), 3Qx-Qy-Qs -0.002 (+0.007), 3Qx-Qy+Qs +0.018 (+0.027), Qx-5Qs +0.011 (+0.015), 3Qx-Qy-2Qs -0.012 (-0.003), Qx-6Qs +0.001 (+0.005), 2Qx-Qy+4Qs -0.013 (-0.008), 2Qx-Qy+5Qs -0.003 (+0.002), 2Qx-Qy+6Qs +0.007 (+0.012)
+   burst -4.78e-3 (670 particles): 10 of 208 combinations (at random about 8):
+     3Qx-Qy -0.006 (+0.002), 3Qx-Qy+Qs +0.005 (+0.013), Qx-4Qs +0.012 (+0.015), 3Qx-Qy-Qs -0.016 (-0.009), Qx-5Qs +0.001 (+0.004), 3Qx-Qy+2Qs +0.016 (+0.024), Qx-6Qs -0.010 (-0.007), 2Qx-Qy+4Qs -0.017 (-0.013), 2Qx-Qy+5Qs -0.006 (-0.002), 2Qx-Qy+6Qs +0.004 (+0.008)
+   burst -5.33e-3 (816 particles): 9 of 208 combinations (at random about 8):
+     Qx-3Qs +0.012 (+0.016), Qx-4Qs +0.001 (+0.004), 3Qx-Qy+Qs -0.015 (-0.006), 3Qx-Qy+2Qs -0.003 (+0.005), Qx-5Qs -0.011 (-0.007), 3Qx-Qy+3Qs +0.008 (+0.017), 2Qx-Qy+5Qs -0.016 (-0.011), 3Qx-Qy+4Qs +0.020 (+0.028), 2Qx-Qy+6Qs -0.004 (+0.001)
+   burst -6.08e-3 (550 particles): 8 of 208 combinations (at random about 8):
+     Qx-2Qs +0.013 (+0.016), Qx-3Qs +0.001 (+0.004), Qx-4Qs -0.011 (-0.008), 3Qx-Qy+3Qs -0.013 (-0.005), 2Qx-5Qs +0.014 (+0.021), 3Qx-Qy+4Qs -0.001 (+0.007), 3Qx-Qy+5Qs +0.011 (+0.019), 2Qx-Qy+6Qs -0.014 (-0.010)

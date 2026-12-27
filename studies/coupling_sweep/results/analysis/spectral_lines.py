@@ -23,25 +23,23 @@ def fold(q):
     return np.minimum(q, 1 - q)
 
 
-for case in CASES:
-    d = load(case)
-    n0 = int(d['num_particles'])
-    last = int(np.argmax(d['n_alive'] < 0.05 * n0))
-    g = d['opt_delta']
+def table(sums, n0, delta_sweep, opt_delta, opt_qx, opt_qy, last):
+    """sums: {'x': sum of x per turn, 'y': ...} over the alive particles; n0 particles at the start.
+    Returns {plane: {line: list of (median, counted windows, windows) per delta bin}}"""
     freqs = np.fft.rfftfreq(PAD)
     hann = np.hanning(W)
     t = np.arange(W) - (W - 1) / 2
-    print(f"\n== {case} (|C-| {float(d['cminus']):.4f})")
+    result = {}
     for plane in 'xy':
-        u = d[f'sum_{plane}'][:last] / n0
+        u = sums[plane][:last] / n0
         starts = np.arange(0, len(u) - W, STEP)
-        dl = d['delta_sweep'][starts + W // 2]
+        dl = delta_sweep[starts + W // 2]
         res = {c: [] for c in TESTS[plane]}
         for s, delta in zip(starts, dl):
             w = u[s:s + W] - u[s:s + W].mean()
             w = w - (w @ t) / (t @ t) * t
             sp = np.abs(np.fft.rfft(w * hann, n=PAD))
-            qx, qy = np.interp(delta, g, d['opt_qx']) % 1, np.interp(delta, g, d['opt_qy']) % 1
+            qx, qy = np.interp(delta, opt_delta, opt_qx) % 1, np.interp(delta, opt_delta, opt_qy) % 1
             pos = {c: fold(c[0] * qx + c[1] * qy) for c in LOW}
             side = [fold(q + m * QS) for q in (qx, qy) for m in (-4, -3, -2, -1, 1, 2, 3, 4)] + [QS, 2 * QS]
             bg = (freqs > 0.3) & (freqs < 0.45)
@@ -51,12 +49,30 @@ for case in CASES:
             for c in TESTS[plane]:
                 clean = min(abs(pos[c] - o) for o in [pos[o] for o in LOW if o != c] + side) > 2 * TOL
                 res[c].append(sp[abs(freqs - pos[c]) < TOL].max() / bg if clean else np.nan)
-        print(f"  {'H' if plane == 'x' else 'V'}  line    " + '  '.join(f'{bin_label(hi, lo):>14}' for hi, lo in BINS))
+        result[plane] = {}
         for c in TESTS[plane]:
             r = np.array(res[c])
             cells = []
             for hi, lo in BINS:
                 m = (dl <= hi) & (dl > lo)
                 v = r[m][~np.isnan(r[m])]
-                cells.append(f'{np.median(v):7.1f} [{len(v):2d}/{m.sum():2d}]' if len(v) else f'      - [ 0/{m.sum():2d}]')
-            print(f'     {str(c):>7}  ' + '  '.join(cells))
+                cells.append((np.median(v) if len(v) else np.nan, len(v), int(m.sum())))
+            result[plane][c] = cells
+    return result
+
+
+def show(result):
+    for plane in 'xy':
+        print(f"  {'H' if plane == 'x' else 'V'}  line    " + '  '.join(f'{bin_label(hi, lo):>14}' for hi, lo in BINS))
+        for c, cells in result[plane].items():
+            print(f'     {str(c):>7}  ' + '  '.join(f'{m:7.1f} [{k:2d}/{n:2d}]' if k else f'      - [ 0/{n:2d}]'
+                                                   for m, k, n in cells))
+
+
+if __name__ == '__main__':
+    for case in CASES:
+        d = load(case)
+        n0 = int(d['num_particles'])
+        print(f"\n== {case} (|C-| {float(d['cminus']):.4f})")
+        show(table({'x': d['sum_x'], 'y': d['sum_y']}, n0, d['delta_sweep'], d['opt_delta'], d['opt_qx'], d['opt_qy'],
+                   int(np.argmax(d['n_alive'] < 0.05 * n0))))

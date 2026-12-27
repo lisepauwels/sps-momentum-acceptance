@@ -1,0 +1,6 @@
+== cminus_qr1: Qs of the 5000 particles: median 0.01141, 5-95 % [0.00875 0.0123 ]; change turns 0-16384 -> 16384-32768: median +3.5e-05, 95 % of |change| < 4.1e-05
+   4888 lost particles with a tune: own Qs R 0.24 off +0.10, median Qs R 0.08 off +0.13 (no clustering: R ~0.014)
+   burst -4.53e-3:  240 particles, measured Qx - 20 median 0.0612 (5-95 % 0.0443-0.0635), own Qs median 0.01008; r own Qs median 6.05 (R 0.42 off +0.03), r median Qs median 5.37 (R 0.63 off +0.38)
+   burst -4.93e-3:  489 particles, measured Qx - 20 median 0.0553 (5-95 % 0.0537-0.0567), own Qs median 0.01088; r own Qs median 5.06 (R 0.68 off +0.07), r median Qs median 4.85 (R 0.88 off -0.15)
+   burst -5.53e-3:  695 particles, measured Qx - 20 median 0.0469 (5-95 % 0.0456-0.0485), own Qs median 0.01151; r own Qs median 4.05 (R 0.80 off +0.07), r median Qs median 4.11 (R 0.90 off +0.11)
+   burst -6.33e-3:  478 particles, measured Qx - 20 median 0.0369 (5-95 % 0.0364-0.0386), own Qs median 0.01209; r own Qs median 3.05 (R 0.88 off +0.07), r median Qs median 3.23 (R 0.92 off +0.25)
