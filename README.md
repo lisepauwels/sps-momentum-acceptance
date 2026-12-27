@@ -5,6 +5,8 @@ Code and study structure for the SPS momentum-acceptance work.
 **Data** (HTCondor simulation outputs) live in the companion GitLab repo `sps-simulations`.
 **Reference files** (SPS line JSON, small static data) are committed here under `data/`.
 
+**Chronology of the 16 June 2025 BBQ / coupling investigation** (what was tested where, results, open questions): `CHRONOLOGY.md`.
+
 ## Repository layout
 
 ```
