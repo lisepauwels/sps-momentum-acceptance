@@ -11,13 +11,14 @@ a tune of 0.003) that are inside that colour range, at most 12, amplitude relati
 Particles: <combined_dir>/<case>_harmonics.npz from harmonics.py (NAFF of the normalised X - i PX, Y - i PY, windows of
 243 turns every 1000, 12 harmonics, amplitude relative to the strongest), all harmonics or only the strongest per plane
 (main: the particle's tunes); waterfall: amplitude-weighted histogram of |f| against delta, 4 decades.
-Tune diagram: every H line paired with every V line of the same window, weight min(relative amplitudes), log colour,
-4 decades below the maximum of each panel.
+Tune diagram: raw lines, as tune_diagram_lines_raw of emittance_exchange/results/config_plots.py. Per window, the peaks of
+the spectrum within 0.03 of the model Qx in H, and within 0.03 of the model Qy or Qx in V (a V line belongs to the nearer
+of the two), at most the 3 strongest of each; every H line paired with every V line, colour min(A_H, A_V) / max of the
+panel. BBQ: the measured points of data/bbq/tune_diagram_xi1.csv (NEG). Centroid: the bbq_comparison spectra.
+Particles: per bin of 1e-4 in delta of the sweep, the |amplitude|-weighted histogram of |f| of all particle windows.
 Figures in <fig_dir>/<case>/:
 - harmonics_comparison_waterfall.png: rows H, V; columns BBQ, centroid (as bbq_comparison.png), particles;
-- harmonics_comparison_tune_diagram.png: BBQ, centroid, particles (all lines), particles (main line);
-- harmonics_centroid_tune_diagram.png, harmonics_particles_main_tune_diagram.png;
-and <fig_dir>/bbq/harmonics_bbq_tune_diagram.png.
+- harmonics_comparison_tune_diagram.png: raw lines of the BBQ, the centroid and the particles.
 """
 import argparse
 import sys
@@ -25,6 +26,7 @@ from pathlib import Path
 
 import matplotlib
 import numpy as np
+import pandas as pd
 from scipy.signal import find_peaks
 
 matplotlib.use('Agg')
@@ -39,7 +41,6 @@ import plots  # noqa: E402
 
 NH, DECADES, BBQ_DECADES = 12, 4, 2.5
 FBINS = np.arange(0, 0.5005, 0.002)
-TBINS = np.arange(0, 0.5005, 0.0025)
 SWEEP_MS = (1515, 3999)
 NOISE = 10
 
@@ -59,7 +60,7 @@ def fft_view(acq, to_delta, t_range):
             k = k[(freqs[k] > 0.003) & (freqs[k] <= 0.5) & (logA[j, k] > vmax - BBQ_DECADES)]
             k = k[np.argsort(sp[j, k])[::-1][:NH]]
             f[j, :len(k)], a[j, :len(k)] = freqs[k], sp[j, k]
-        out[p] = dict(freqs=freqs, logA=logA, delta=to_delta(t_ms))
+        out[p] = dict(freqs=freqs, logA=logA, sp=sp, delta=to_delta(t_ms))
         out[f'freq_{p}'], out[f'amp_{p}'] = f, a
         out['delta'] = to_delta(t_ms)
     return out
@@ -97,17 +98,41 @@ def relative(h, main=False):
     return out
 
 
-def pair_hist(r):
-    (fh, wh), (fv, wv) = r['h'], r['v']
-    H = np.zeros((len(TBINS) - 1, len(TBINS) - 1))
-    for k in range(0, len(fh), 20000):
-        a, b = fh[k:k + 20000], fv[k:k + 20000]
-        X = np.broadcast_to(a[:, :, None], (len(a), a.shape[1], b.shape[1]))
-        Y = np.broadcast_to(b[:, None, :], X.shape)
-        W = np.minimum(wh[k:k + 20000][:, :, None], wv[k:k + 20000][:, None, :])
-        ok = np.isfinite(X) & np.isfinite(Y) & (W > 0)
-        H += np.histogram2d(X[ok], Y[ok], bins=(TBINS, TBINS), weights=W[ok])[0]
-    return H.T
+def raw_lines(tune, spec, delta, d, main=3, near=0.03, sep=0.006):
+    """tune_diagram_lines_raw of emittance_exchange/results/config_plots.py on spectra spec[plane][window, tune bin]"""
+    step = tune[1] - tune[0]
+    rows = []
+    for j in range(len(delta)):
+        qx = np.interp(delta[j], d['opt_delta'], d['opt_qx']) % 1
+        qy = np.interp(delta[j], d['opt_delta'], d['opt_qy']) % 1
+        found = {'H': [], 'V': []}
+        for plane, q, other in [('H', qx, None), ('V', qy, qx), ('V', qx, qy)]:
+            z = np.convolve(spec[plane][j], np.ones(3), 'same')
+            if z.max() <= 0:
+                continue
+            peaks, _ = find_peaks(z, height=0.005 * z.max(), distance=max(1, round(sep / step)))
+            peaks = peaks[abs(tune[peaks] - q) < near]
+            if other is not None:
+                peaks = peaks[abs(tune[peaks] - q) < abs(tune[peaks] - other)]
+            found[plane] += [(tune[i], z[i]) for i in peaks[np.argsort(z[peaks])[::-1][:main]]]
+        rows += [(fx, fy, min(ax, ay)) for fx, ax in found['H'] for fy, ay in found['V']]
+    return np.array(rows).reshape(-1, 3).T
+
+
+def particle_spectra(h, dbins):
+    """per delta bin: |amplitude|-weighted histogram of |f| of all particle windows, per particle window"""
+    tune = (FBINS[1:] + FBINS[:-1]) / 2
+    k = np.digitize(h['delta'], dbins) - 1
+    spec = {}
+    for p, plane in [('h', 'H'), ('v', 'V')]:
+        f, a = h[f'freq_{p}'], np.nan_to_num(h[f'amp_{p}'])
+        spec[plane] = np.zeros((len(dbins) - 1, len(tune)))
+        for i in range(len(dbins) - 1):
+            m = k == i
+            if m.any():
+                ok = np.isfinite(f[m])
+                spec[plane][i] = np.histogram(abs(f[m][ok]), FBINS, weights=a[m][ok])[0] / m.sum()
+    return tune, spec, (dbins[1:] + dbins[:-1]) / 2
 
 
 def norm(H):
@@ -136,18 +161,20 @@ def draw_particle_waterfall(axs, h, title, dbins, fig):
         ax.set_title(f'{title}, Q{p.upper()}')
 
 
-def draw_tune_diagram(ax, h, title, fig, model=None, main=False):
-    H = pair_hist(relative(h, main))
-    td = TuneDiagram(qx0=0.25, qy0=0.25, half_range=0.25, max_order=3, skew=True)
+def draw_tune_diagram(ax, points, title, fig, model=None):
+    qx, qy, amp = points
+    td = TuneDiagram(qx0=0.15, qy0=0.19, half_range=(0.16, 0.2), max_order=4, skew=True)
     td.plot(ax=ax, show_working_point=False)
-    im = ax.pcolormesh(TBINS, TBINS, H, cmap='jet', norm=norm(H), zorder=0)
     if model is not None:
-        ax.plot(model[0] % 1, model[1] % 1, 'k', lw=1.5, zorder=7)
-    td.finalize(ax, legend_fontsize=8)
-    ax.set_xlim(0, 0.5)
-    ax.set_ylim(0, 0.5)
+        ax.plot(model[0] % 1, model[1] % 1, 'k', lw=2, zorder=7)
+    order = np.argsort(amp)
+    sc = ax.scatter(qx[order], qy[order], c=amp[order] / amp.max(), s=14, cmap='viridis', norm=LogNorm(1e-2, 1),
+                    zorder=6, rasterized=True)
+    td.finalize(ax, legend_fontsize=9)
+    ax.set_xlim(-0.01, 0.25)
+    ax.set_ylim(0, 0.25)
     ax.set_title(title)
-    fig.colorbar(im, ax=ax, label='Sum of min(relative amplitudes)', shrink=0.8)
+    fig.colorbar(sc, ax=ax, label='min(A(Qx line), A(Qy line)) / max')
 
 
 def save(fig, path):
@@ -179,21 +206,18 @@ def plot_case(combined, fig_dir, case, meas, b):
     fig.tight_layout()
     save(fig, out / 'harmonics_comparison_waterfall.png')
 
-    fig, axs = plt.subplots(1, 4, figsize=(34, 8))
-    for ax, (h, title, m, main) in zip(axs, [(b, f'BBQ {meas.shot}', None, False), (c, f'{case} centroid', model, False),
-                                             (p, f'{case} particles, all lines', model, False),
-                                             (p, f'{case} particles, main line', model, True)]):
-        draw_tune_diagram(ax, h, title, fig, m, main)
+    csv = pd.read_csv(HERE.parents[1] / 'emittance_exchange/data/bbq/tune_diagram_xi1.csv')
+    csv = csv[csv.side == 'NEG']
+    centroid = raw_lines(c['h']['freqs'], {'H': c['h']['sp'], 'V': c['v']['sp']}, c['delta'], d)
+    tune, spec, dmid = particle_spectra(p, np.arange(lo, 1e-4, 1e-4))
+    parts = raw_lines(tune, spec, dmid, d)
+    fig, axs = plt.subplots(1, 3, figsize=(24, 7.5))
+    for ax, (pts, title, m) in zip(axs, [(csv[['qx', 'qy', 'amp']].to_numpy().T, 'BBQ 16 June 2025, xi_x = 1', None),
+                                         (centroid, f'{case} centroid', model),
+                                         (parts, f'{case}, {p["n"]} particles', model)]):
+        draw_tune_diagram(ax, pts, title, fig, m)
     fig.tight_layout()
     save(fig, out / 'harmonics_comparison_tune_diagram.png')
-
-    for h, title, name, main in [(c, f'{case} centroid: H line x V line of the same window',
-                                  'harmonics_centroid_tune_diagram.png', False),
-                                 (p, f'{case}: main H x main V line of each particle window ({p["n"]} particles)',
-                                  'harmonics_particles_main_tune_diagram.png', True)]:
-        fig, ax = plt.subplots(figsize=(9, 8))
-        draw_tune_diagram(ax, h, title, fig, model, main)
-        save(fig, out / name)
 
 
 def main():
@@ -205,9 +229,6 @@ def main():
     args = a.parse_args()
     names = args.cases or sorted(f.stem[:-len('_harmonics')] for f in args.combined_dir.glob('*_harmonics.npz'))
     meas, b = bbq(args.shot)
-    fig, ax = plt.subplots(figsize=(9, 8))
-    draw_tune_diagram(ax, b, f'BBQ {args.shot}: H line x V line of the same window', fig)
-    save(fig, args.fig_dir / 'bbq' / 'harmonics_bbq_tune_diagram.png')
     for case in names:
         plot_case(args.combined_dir, args.fig_dir, case, meas, b)
 
