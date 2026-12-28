@@ -74,6 +74,7 @@ figure locally:
     python results/plots.py results/combined results/Figures --cases qxspread_0.003
     python results/phase_space.py results/combined results/Figures --cases qxspread_0.003
     python results/contrast.py results/combined results/Figures --cases qxspread_0.003
+    python results/centroid_tune_diagram.py results/combined results/Figures --cases qxspread_0.003
 
 `plots.py` and `phase_space.py` are the `coupling_sweep` scripts (waterfalls of the centroid and of the particles, BBQ
 comparison, emittances). They take the tunes from `opt_qx`, the central machine. `contrast.py` prints the contrast of
